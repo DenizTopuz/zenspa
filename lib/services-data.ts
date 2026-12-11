@@ -59,6 +59,25 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    slug: 'gezichtsmassage',
+    title: 'Ontspannende massage',
+    tagline: 'Voor doorbloeding, collageen en rust',
+    description:
+      'Een 30 minuten durende gezichtsmassage die de doorbloeding stimuleert, collageenproductie activeert en diepe spanning in gezicht, kaak en slaapstreek wegneemt. Je vertrekt met een zichtbare gloed.',
+    image: '/svc-massage.jpg',
+    imgPos: '28% 50%',
+    popular: false,
+    treatments: [
+      {
+        name: 'Ontspannende gezichtsmassage',
+        price: '€35',
+        duration: '30 min',
+        results: 'Betere doorbloeding, gestimuleerde collageenproductie en directe ontspanning.',
+        downtime: 'Geen downtime.',
+      },
+    ],
+  },
+  {
     slug: 'microneedling',
     title: 'Microneedling',
     tagline: 'Collageen stimuleren van binnenuit',

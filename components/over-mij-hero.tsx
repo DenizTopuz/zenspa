@@ -58,7 +58,7 @@ export function OverMijHero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 w-full px-8 pb-20 pt-40 text-center text-white md:px-0 md:pb-28 md:pt-52">
+      <div className="relative z-10 w-full px-8 pb-44 pt-40 text-center text-white md:px-0 md:pb-64 md:pt-52">
         <h1 className="font-heading text-[52px] leading-[1.04] tracking-tight md:text-[72px] lg:text-[88px]">
           Zen Spa
         </h1>

@@ -30,6 +30,10 @@ export const TREATMENT_CONTENT: Record<string, { body: string }> = {
     body: 'Geen peeling, alleen de galvanic behandeling. Galvanic technologie gebruikt elektrische golven om huidverzorgingsproducten dieper in de huid te laten doordringen. Voor een hydraterende boost en een directe gloed die je er meteen stralend uit laat zien.',
   },
 
+  'ontspannende-gezichtsmassage': {
+    body: 'Een ontspannende gezichtsmassage doet meer dan je op het eerste gezicht zou denken. De ritmische massagebewegingen stimuleren de doorbloeding, waardoor de huid meer zuurstof en voedingsstoffen ontvangt — precies wat nodig is voor een frisse, stralende teint. Tegelijkertijd wordt de aanmaak van collageen gestimuleerd: de bouwsteen die de huid strak, veerkrachtig en jeugdig houdt. De spieren in gezicht, kaak en slaapstreek laten los, spanning smelt weg. Je vertrekt met een zichtbare gloed — en een helder, rustig hoofd.',
+  },
+
   /* ── Spa pedicure ────────────────────────────────────────────────────── */
 
   'pedicure': {

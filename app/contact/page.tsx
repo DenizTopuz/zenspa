@@ -45,7 +45,7 @@ export default function ContactPage() {
       <main>
 
         {/* ── Hero ──────────────────────────────────────────────────── */}
-        <section className="relative flex min-h-[65vh] items-center overflow-hidden" aria-label="Contact">
+        <section className="relative flex min-h-[82vh] items-center overflow-hidden md:min-h-[90vh]" aria-label="Contact">
           <div className="absolute inset-x-0 -bottom-[15%] -top-[15%]">
             <Image
               src="/hero.jpg"
@@ -58,11 +58,11 @@ export default function ContactPage() {
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/52 to-black/80" />
-          <div className="relative z-10 w-full px-5 pt-20 pb-44 text-center text-white md:px-6 md:pt-28 md:pb-56">
+          <div className="relative z-10 w-full px-5 pt-36 pb-48 text-center text-white md:px-6 md:pt-52 md:pb-64">
             <p className="mb-3 text-[16px] font-semibold tracking-[0.22em] text-white/60 uppercase">
               Zen Spa · Almere
             </p>
-            <h1 className="font-heading text-[52px] leading-[1.04] tracking-tight md:text-[72px] lg:text-[88px]">
+            <h1 className="font-heading text-[52px] leading-[1.04] tracking-tight md:text-[64px] lg:text-[76px]">
               Contact
             </h1>
             <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.85] text-white/68">
