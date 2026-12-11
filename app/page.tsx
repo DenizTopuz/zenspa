@@ -347,7 +347,7 @@ export default function Page() {
         <Pillars />
         <About />
         <Stats />
-        <ServicesCarousel services={serviceCategories} />
+        <ServicesCarousel services={serviceCategories.filter(s => s.slug !== 'ontharen')} />
         <CtaBand />
         <Behandelingen />
         <Process />

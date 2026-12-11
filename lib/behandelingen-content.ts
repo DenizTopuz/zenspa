@@ -7,27 +7,27 @@ export const TREATMENT_CONTENT: Record<string, { body: string }> = {
   /* ── Gezicht ─────────────────────────────────────────────────────────── */
 
   'basis-gezichtsbehandeling': {
-    body: 'Een grondige basisverzorging die jouw huid schoon, fris en in balans brengt. Ik begin met een zorgvuldige reiniging en peeling om dode huidcellen te verwijderen, gevolgd door stomen zodat de poriën optimaal bereikbaar zijn. Daarna worden mee-eters verwijderd en de wenkbrauwen geëpileerd. Perfect als je huid een opfrisbeurt nodig heeft of als je voor het eerst een gezichtsbehandeling laat doen.',
+    body: 'De behandeling begint met een zorgvuldige reiniging en peeling. Daarna stoom ik de huid zodat de poriën goed bereikbaar zijn, verwijder ik mee-eters en epileer ik de wenkbrauwen. Een frisse, schone basis voor jouw huid.',
   },
 
   'classic-gezichtsbehandeling': {
-    body: 'Mijn meest gekozen behandeling — en dat is niet voor niets. Na een uitgebreide reiniging en peeling stoom ik de huid grondig en verwijder ik mee-eters. Eventueel epileer ik ook de bovenlip. De behandeling sluit ik af met een ontspannende massage van gezicht én decolleté. Je loopt er niet alleen stralend uit, maar ook helemaal tot rust gekomen.',
+    body: 'Mijn meest gekozen behandeling — en dat is niet voor niets. Na een reiniging en peeling stoom ik de huid grondig en verwijder ik mee-eters. Eventueel hars ik de bovenlip. De behandeling sluit ik af met een ontspannende massage van gezicht en decolleté. Je loopt er niet alleen stralend uit, maar ook helemaal tot rust gekomen.',
   },
 
   'deluxe-gezichtsbehandeling': {
-    body: 'Twee uur volledig voor jezelf — dat is de Deluxe. Ik neem de tijd voor een volledige reiniging, peeling, stomen en grondig porenreinigen, wenkbrauwen epileren en eventueel de bovenlip harsen. Daarna verwennen we jouw ogen met een verkoelend oogmasker, gevolgd door een intensieve massage van gezicht én decolleté. De meest complete gezichtsbehandeling die ik aanbied.',
+    body: 'Twee uur volledig voor jezelf. Na een uitgebreide reiniging en peeling stoom ik de huid, verwijder ik mee-eters en epileer ik de wenkbrauwen. Eventueel wordt ook de bovenlip geharst. Daarna volgt een verkoelend oogmasker en sluit ik af met een intensieve massage van gezicht en decolleté. De meest complete behandeling die ik aanbied.',
   },
 
   'tienerbehandeling': {
-    body: 'Een zachte, gerichte behandeling speciaal voor jonge huid. Met een milde reiniging, voorzichtige peeling en zorgvuldig porenreinigen geef ik de huid precies wat nodig is — zonder agressieve middelen. Ideaal als eerste kennismaking met huidverzorging en een goede basis voor een gezonde huidroutine op de lange termijn.',
+    body: 'Een zachte, gerichte behandeling speciaal voor jonge huid. Na een milde reiniging en peeling stoom ik de huid en verwijder ik mee-eters. Geen agressieve middelen — alleen wat nodig is voor een frisse, schone huid.',
   },
 
   'microneedling': {
-    body: 'Microneedling stimuleert de huid van binnenuit. Met heel fijne naaldjes worden kleine kanaaltjes aangemaakt die de productie van collageen en elastine activeren. Dit resulteert in een gladder, strakker en egaler huidoppervlak. Na een zorgvuldige reiniging voer ik de behandeling uit. Het resultaat is al na enkele weken zichtbaar en verbetert de maanden daarna nog verder.',
+    body: 'De behandeling begint met een zorgvuldige reiniging (geen peeling). Daarna voer ik de microneedling uit: fijne naaldjes maken kleine kanaaltjes in de huid die de aanmaak van collageen en elastine stimuleren. Het resultaat — een gladder, strakker en egaler huidoppervlak — is na enkele weken zichtbaar.',
   },
 
   'galvanic-spa': {
-    body: 'Een korte maar krachtige behandeling met een direct zichtbaar effect. Galvanic technologie gebruikt elektrische golven om huidverzorgingsproducten dieper in de huid te laten doordringen dan normaal mogelijk is. Zonder peeling, puur de behandeling — voor een hydraterende boost en een directe gloed die je er meteen stralend uit laat zien.',
+    body: 'Geen peeling, alleen de galvanic behandeling. Galvanic technologie gebruikt elektrische golven om huidverzorgingsproducten dieper in de huid te laten doordringen. Voor een hydraterende boost en een directe gloed die je er meteen stralend uit laat zien.',
   },
 
   /* ── Spa pedicure ────────────────────────────────────────────────────── */

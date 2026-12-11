@@ -95,46 +95,38 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
               </p>
             </Reveal>
 
-            {/* Info + booking card */}
+            {/* Info + booking */}
             <Reveal delay={100}>
-              <div className="mt-10 overflow-hidden rounded-2xl border border-foreground/10 bg-secondary/30">
-                <div className="flex flex-col sm:flex-row sm:items-stretch">
+              <div className="mt-10 flex flex-col gap-8 border-t border-foreground/10 pt-8 sm:flex-row sm:items-center sm:gap-12">
 
-                  {/* Duur */}
-                  {t.duration && (
-                    <>
-                      <div className="flex flex-col gap-1 px-7 py-6">
-                        <p className="text-[11px] font-semibold tracking-[0.18em] text-foreground/40 uppercase">Duur</p>
-                        <p className="flex items-center gap-2 font-heading text-[22px] font-semibold leading-tight">
-                          <Clock className="h-4 w-4 text-accent" aria-hidden />
-                          {t.duration}
-                        </p>
-                      </div>
-                      <div className="hidden h-auto w-px bg-foreground/8 sm:block" aria-hidden />
-                    </>
-                  )}
-
-                  {/* Prijs */}
-                  <div className="flex flex-col gap-1 border-t border-foreground/8 px-7 py-6 sm:border-t-0">
-                    <p className="text-[11px] font-semibold tracking-[0.18em] text-foreground/40 uppercase">Prijs</p>
-                    <p className="font-heading text-[22px] font-semibold leading-tight text-accent">{t.price}</p>
+                {/* Duur */}
+                {t.duration && (
+                  <div className="flex flex-col gap-1">
+                    <p className="text-[11px] font-semibold tracking-[0.18em] text-foreground/40 uppercase">Duur</p>
+                    <p className="flex items-center gap-2 font-heading text-[22px] font-semibold leading-tight">
+                      <Clock className="h-4 w-4 text-accent" aria-hidden />
+                      {t.duration}
+                    </p>
                   </div>
+                )}
 
-                  {/* Spacer */}
-                  <div className="hidden flex-1 sm:block" />
-
-                  {/* CTA */}
-                  <div className="flex items-center border-t border-foreground/8 px-7 py-6 sm:border-t-0 sm:border-l">
-                    <Link
-                      href={`/boeken?behandeling=${encodeURIComponent(t.name)}`}
-                      className="inline-flex items-center gap-3 rounded-full bg-foreground px-7 py-3.5 text-[15px] font-semibold text-background transition-all duration-300 hover:scale-[1.03] hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-                    >
-                      Maak een afspraak
-                      <ArrowUpRight className="h-4 w-4" aria-hidden />
-                    </Link>
-                  </div>
-
+                {/* Prijs */}
+                <div className="flex flex-col gap-1">
+                  <p className="text-[11px] font-semibold tracking-[0.18em] text-foreground/40 uppercase">Prijs</p>
+                  <p className="font-heading text-[22px] font-semibold leading-tight text-accent">{t.price}</p>
                 </div>
+
+                {/* CTA */}
+                <div className="sm:ml-auto">
+                  <Link
+                    href={`/boeken?behandeling=${encodeURIComponent(t.name)}`}
+                    className="inline-flex items-center gap-3 rounded-full bg-foreground px-8 py-4 text-[15px] font-semibold text-background transition-all duration-300 hover:scale-[1.03] hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    Maak een afspraak
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                </div>
+
               </div>
             </Reveal>
           </div>
