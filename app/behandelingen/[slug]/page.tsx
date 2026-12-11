@@ -10,6 +10,7 @@ import { ContactSection } from '@/components/contact-section'
 import { getTreatmentBySlug, getAllTreatments } from '@/lib/behandelingen-data'
 import { TREATMENT_CONTENT } from '@/lib/behandelingen-content'
 import { TrustPillars } from '@/components/trust-pillars'
+import { PmuFaqSection } from '@/components/pmu-faq-section'
 
 // ─── Static params ────────────────────────────────────────────────────────────
 export function generateStaticParams() {
@@ -139,7 +140,16 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
           </div>
         </section>
 
-        {/* ── 4. Reviews carousel ──────────────────────────────────── */}
+        {/* ── 4. PMU uitleg + FAQ (alleen PMU-behandelingen) ───────── */}
+        {t.category === 'Permanente Make-up' && (
+          <section className="bg-background pb-4 md:pb-8">
+            <div className="mx-auto max-w-3xl px-5 md:px-6">
+              <PmuFaqSection />
+            </div>
+          </section>
+        )}
+
+        {/* ── 5. Reviews carousel ──────────────────────────────────── */}
         <ReviewsCarousel />
 
         {/* ── 5. Contact ────────────────────────────────────────────── */}
