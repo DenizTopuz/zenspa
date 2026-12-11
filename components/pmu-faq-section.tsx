@@ -99,7 +99,7 @@ export function PmuFaqSection() {
       <h3 className="mb-2 font-heading text-[30px] leading-tight tracking-tight md:text-[38px]">
         Veelgestelde vragen over PMU
       </h3>
-      <div className="mt-4">
+      <div className="mt-4 lg:grid lg:grid-cols-2 lg:gap-x-14">
         {pmuFaqs.map((item, i) => (
           <AccordionItem
             key={i}
