@@ -4,7 +4,6 @@ import { Clock, ArrowUpRight } from 'lucide-react'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
 import { Reveal } from '@/components/reveal'
-import { ReviewsCarousel } from '@/components/reviews-carousel'
 import { TreatmentHero } from '@/components/treatment-hero'
 import { ContactSection } from '@/components/contact-section'
 import { getTreatmentBySlug, getAllTreatments } from '@/lib/behandelingen-data'
@@ -140,9 +139,6 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             </div>
           </section>
         )}
-
-        {/* ── 5. Reviews carousel ──────────────────────────────────── */}
-        <ReviewsCarousel />
 
         {/* ── 5. Contact ────────────────────────────────────────────── */}
         <ContactSection />
