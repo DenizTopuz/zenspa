@@ -5,7 +5,6 @@ import { ViewTransition } from "react"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SmoothScroll } from "@/components/smooth-scroll"
-import { MobileBottomNav } from "@/components/mobile-bottom-nav"
 import { cn } from "@/lib/utils"
 
 export const viewport: Viewport = {
@@ -29,7 +28,7 @@ const localBusinessSchema = {
   '@type': 'BeautySalon',
   name: 'Zen Spa',
   alternateName: 'Zen Spa Almere Buiten',
-  description: 'Gecertificeerde schoonheidssalon en huidtherapiepraktijk in Almere Buiten. Specialisaties: gezichtsbehandelingen, permanente make-up (PMU), microneedling, spa pedicure en ontharen.',
+  description: 'Gecertificeerde schoonheidssalon in Almere Buiten, met 25+ jaar ervaring. Specialisaties: gezichtsbehandelingen, permanente make-up (PMU), microneedling, spa pedicure en ontharen.',
   url: 'https://zenspa.nl',
   telephone: '+31653207729',
   email: 'info@zenspa.nl',
@@ -42,8 +41,7 @@ const localBusinessSchema = {
     addressCountry: 'NL',
   },
   openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday'], opens: '09:30', closes: '14:30' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday'], opens: '17:30', closes: '22:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday'], opens: '09:30', closes: '21:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Tuesday', 'Friday'], opens: '09:00', closes: '14:30' },
   ],
   priceRange: '€€',
@@ -87,7 +85,6 @@ export default function RootLayout({
         <ThemeProvider>
           <SmoothScroll />
           <ViewTransition default="page-fade">{children}</ViewTransition>
-          <MobileBottomNav />
         </ThemeProvider>
       </body>
     </html>

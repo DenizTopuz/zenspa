@@ -63,7 +63,7 @@ export function OverMijHero() {
           Zen Spa
         </h1>
         <p className="mx-auto mt-5 max-w-[520px] text-[17px] leading-[1.85] text-white/68">
-          Gedreven door passie voor huidverzorging en welzijn — meer dan 20 jaar toewijding aan jouw schoonheid.
+          Gedreven door passie voor huidverzorging en welzijn — meer dan 25 jaar toewijding aan jouw schoonheid.
         </p>
         <div className="mt-9">
           <Link
@@ -75,7 +75,7 @@ export function OverMijHero() {
         </div>
         <div className="mt-8 pb-4 flex items-center justify-center gap-3 text-white/55">
           <span className="text-center text-[12px] font-semibold tracking-[0.14em] uppercase leading-relaxed">
-            Gecertificeerd · 1000+ tevreden klanten · 20+ jaar ervaring
+            Gecertificeerd · 1000+ tevreden klanten · 25+ jaar ervaring
           </span>
         </div>
       </div>

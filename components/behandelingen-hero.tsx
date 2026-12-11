@@ -11,8 +11,8 @@ interface HeroProps {
 }
 
 export function BehandelingenHero({
-  eyebrow = 'Ons aanbod',
-  title = 'Onze Behandelingen',
+  eyebrow = 'Mijn aanbod',
+  title = 'Behandelingen',
   subtitle = 'Elk ritueel zorgvuldig samengesteld voor jou.',
   label = 'Behandelingen overzicht',
 }: HeroProps = {}) {
@@ -57,11 +57,11 @@ export function BehandelingenHero({
 
       <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/38 to-black/78" />
 
-      <div className="relative z-10 w-full pb-16 pt-32 text-center text-white md:pb-20 md:pt-36">
+      <div className="relative z-10 w-full px-5 pb-16 pt-32 text-center text-white md:px-6 md:pb-20 md:pt-36">
         <span className="mb-3 block text-[13px] font-semibold tracking-[0.20em] text-white/55 uppercase">
           {eyebrow}
         </span>
-        <h1 className="font-heading text-[52px] leading-[1.04] tracking-tight md:text-[76px] lg:text-[92px]">
+        <h1 className="font-heading text-[44px] leading-[1.04] tracking-tight sm:text-[52px] md:text-[76px] lg:text-[92px]">
           {title}
         </h1>
         <p className="mx-auto mt-4 mb-14 max-w-[460px] text-[17px] leading-[1.85] text-white/62 md:mt-5 md:mb-0">

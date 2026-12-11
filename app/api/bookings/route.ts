@@ -48,16 +48,16 @@ async function sendEmails(booking: {
       subject: 'Je aanvraag is ontvangen – Zen Spa',
       html: `
         <p>Hoi ${esc(booking.customer_name)},</p>
-        <p>We hebben je aanvraag ontvangen voor:</p>
+        <p>Ik heb je aanvraag ontvangen voor:</p>
         <ul>
           <li><strong>Behandeling:</strong> ${esc(booking.treatment_name)}</li>
           <li><strong>Datum:</strong> ${date}</li>
           <li><strong>Tijd:</strong> ${time}</li>
         </ul>
         ${booking.notes ? `<p><strong>Opmerking:</strong> ${esc(booking.notes)}</p>` : ''}
-        <p>Je ontvangt een bevestiging zodra we je aanvraag hebben goedgekeurd.</p>
+        <p>Je ontvangt een bevestiging zodra ik je aanvraag heb goedgekeurd.</p>
         <p>Wil je de afspraak annuleren? Dat kan via <a href="${cancelLink}">deze link</a>.</p>
-        <p>Met vriendelijke groet,<br/>Zen Spa · House of Beauty</p>
+        <p>Met vriendelijke groet,<br/>Çigdem · Zen Spa</p>
       `,
     }),
     resend.emails.send({
@@ -143,7 +143,7 @@ export async function POST(req: NextRequest) {
 
   if ((recentCount ?? 0) >= 3) {
     return NextResponse.json(
-      { error: 'Te veel aanvragen. Probeer het morgen opnieuw of neem contact met ons op.' },
+      { error: 'Te veel aanvragen. Probeer het morgen opnieuw of neem contact met me op.' },
       { status: 429 },
     )
   }

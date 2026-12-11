@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   experimental: {
     viewTransition: true,
   },
+  async redirects() {
+    return [
+      { source: '/behandelingen/mini-zen-moment', destination: '/behandelingen', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

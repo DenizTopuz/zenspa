@@ -27,7 +27,7 @@ const CATS: Array<{ key: TabKey; title: string; mobileTitle?: string; desc: stri
   {
     key: 'pmu',
     title: 'Permanente Make-up',
-    desc: 'Subtiele, tijdloze pigmentatie door gecertificeerde specialisten — wenkbrauwen, ogen en lippen.',
+    desc: 'Subtiele, tijdloze pigmentatie door een gecertificeerd PMU-specialist met GGD-vergunning — wenkbrauwen, ogen en lippen.',
   },
   {
     key: 'ontharen',

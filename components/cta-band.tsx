@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { MapPin, Clock, Phone } from 'lucide-react'
+import { OPENING_HOURS_SHORT } from '@/lib/opening-hours'
 
 function useParallax(speed: number) {
   const ref = useRef<HTMLDivElement>(null)
@@ -97,8 +98,8 @@ export function CtaBand() {
           </h2>
         </div>
         <p className="max-w-[440px] text-[17px] leading-[1.8] text-white/80">
-          Jouw therapeut staat klaar. Jouw kamer wacht.<br className="hidden sm:block" />{' '}
-          Het enige wat ontbreekt, ben jij.
+          Çigdem staat voor je klaar. De behandelstoel ook.<br className="hidden sm:block" />{' '}
+          Het enige wat nog ontbreekt, ben jij.
         </p>
         <div className="flex flex-col items-center gap-4 text-[13px] text-white/65 sm:flex-row sm:gap-6">
           <span className="flex items-center gap-2">
@@ -106,7 +107,7 @@ export function CtaBand() {
           </span>
           <span className="hidden h-3 w-px bg-white/20 sm:block" aria-hidden />
           <span className="flex items-center gap-2">
-            <Clock className="h-3.5 w-3.5" aria-hidden /> Ma, Wo, Vr: 10:00 – 18:00
+            <Clock className="h-3.5 w-3.5" aria-hidden /> {OPENING_HOURS_SHORT}
           </span>
           <span className="hidden h-3 w-px bg-white/20 sm:block" aria-hidden />
           <a href="tel:0653207729" className="flex items-center gap-2 transition-colors hover:text-white/70">

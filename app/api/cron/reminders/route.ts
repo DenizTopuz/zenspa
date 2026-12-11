@@ -84,7 +84,7 @@ export async function GET(req: NextRequest) {
             <li><strong>Tijd:</strong> ${formatTimeNL(b.start_time)}</li>
           </ul>
           <p><strong>Adres:</strong> Kretastraat 77, 1339 VT Almere</p>
-          <p>Tot morgen!<br/>Zen Spa · House of Beauty</p>
+          <p>Tot morgen!<br/>Çigdem · Zen Spa</p>
         `,
       })
       sent++

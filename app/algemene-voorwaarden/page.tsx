@@ -5,7 +5,7 @@ import { SiteFooter } from '@/components/site-footer'
 
 export const metadata = {
   title: 'Algemene voorwaarden — Zen Spa',
-  description: 'Lees de algemene voorwaarden van Zen Spa voor het boeken van behandelingen en het gebruik van onze diensten.',
+  description: 'Lees de algemene voorwaarden van Zen Spa voor het boeken van behandelingen en het gebruik van mijn diensten.',
 }
 
 export default function AlgemeneVoorwaardenPage() {
@@ -33,7 +33,7 @@ export default function AlgemeneVoorwaardenPage() {
               Algemene voorwaarden
             </h1>
             <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.85] text-white/68">
-              De afspraken die gelden voor het gebruik van onze diensten en het boeken van behandelingen.
+              De afspraken die gelden voor het gebruik van mijn diensten en het boeken van behandelingen.
             </p>
           </div>
         </section>
@@ -51,20 +51,20 @@ export default function AlgemeneVoorwaardenPage() {
               <h2>1. Toepasselijkheid</h2>
               <p>
                 Deze algemene voorwaarden zijn van toepassing op alle diensten van Zen Spa, gevestigd aan de
-                Kretastraat 77, 1339 VT Almere. Door een afspraak te maken of gebruik te maken van onze diensten,
+                Kretastraat 77, 1339 VT Almere. Door een afspraak te maken of gebruik te maken van mijn diensten,
                 ga je akkoord met deze voorwaarden.
               </p>
 
               <h2>2. Afspraken maken</h2>
               <p>
-                Afspraken kunnen worden gemaakt via onze website, telefonisch of per e-mail. Een afspraak is definitief
-                na ontvangst van onze bevestiging. Wij adviseren minimaal 48 uur van tevoren te boeken om jouw
-                voorkeurstijd en behandelaar zeker te stellen.
+                Afspraken kunnen worden gemaakt via mijn website, telefonisch of per e-mail. Een afspraak is definitief
+                na ontvangst van mijn bevestiging. Ik adviseer minimaal 48 uur van tevoren te boeken om jouw
+                voorkeurstijd zeker te stellen.
               </p>
 
               <h2>3. Annulering en no-show</h2>
               <p>
-                Wij vragen je afspraken tijdig te annuleren zodat anderen gebruik kunnen maken van de vrijgekomen tijd:
+                Ik vraag je afspraken tijdig te annuleren zodat anderen gebruik kunnen maken van de vrijgekomen tijd:
               </p>
               <ul>
                 <li><strong>Meer dan 24 uur van tevoren:</strong> kosteloos annuleren.</li>
@@ -78,32 +78,32 @@ export default function AlgemeneVoorwaardenPage() {
               <h2>4. Te laat komen</h2>
               <p>
                 Als je te laat bent, wordt de behandeling ingekort zodat de volgende afspraak niet wordt vertraagd.
-                Het volledige behandelingsbedrag blijft verschuldigd. Verzoek ons altijd van tevoren te informeren als
+                Het volledige behandelingsbedrag blijft verschuldigd. Laat het me altijd van tevoren weten als
                 je vertraging verwacht.
               </p>
 
               <h2>5. Prijzen en betaling</h2>
               <p>
                 Alle prijzen zijn inclusief BTW. Betaling vindt plaats direct na de behandeling, tenzij anders
-                overeengekomen. Wij accepteren contante betaling en de meest gangbare betaalmethoden.
+                overeengekomen. Je kunt pinnen of contant betalen; achteraf betalen via Tikkie is ook mogelijk.
                 Wijzigingen in de prijzen worden minimaal 30 dagen van tevoren aangekondigd.
               </p>
 
               <h2>6. Gezondheid en veiligheid</h2>
               <p>
-                Informeer ons vóór de behandeling over relevante gezondheidsomstandigheden, allergieën,
+                Informeer mij vóór de behandeling over relevante gezondheidsomstandigheden, allergieën,
                 zwangerschap of het gebruik van medicijnen. Bij twijfel over de geschiktheid van een behandeling
-                behouden wij ons het recht voor deze te weigeren of aan te passen, in jouw belang.
+                behoud ik me het recht voor deze te weigeren of aan te passen, in jouw belang.
               </p>
               <p>
                 Sommige behandelingen zijn niet geschikt tijdens zwangerschap of bij bepaalde aandoeningen.
-                Neem bij twijfel vooraf contact met ons op.
+                Neem bij twijfel vooraf contact met me op.
               </p>
 
               <h2>7. Aansprakelijkheid</h2>
               <p>
                 Zen Spa spant zich in om behandelingen op zorgvuldige en professionele wijze uit te voeren.
-                Onze aansprakelijkheid is beperkt tot het bedrag dat voor de desbetreffende behandeling is betaald,
+                Mijn aansprakelijkheid is beperkt tot het bedrag dat voor de desbetreffende behandeling is betaald,
                 tenzij er sprake is van opzet of grove nalatigheid.
               </p>
               <p>
@@ -119,15 +119,15 @@ export default function AlgemeneVoorwaardenPage() {
 
               <h2>9. Privacy</h2>
               <p>
-                Wij verwerken jouw persoonsgegevens conform ons{' '}
+                Ik verwerk jouw persoonsgegevens conform mijn{' '}
                 <Link href="/privacybeleid" className="text-accent underline underline-offset-2">privacybeleid</Link>.
               </p>
 
               <h2>10. Klachten</h2>
               <p>
-                Ben je niet tevreden? Neem dan zo snel mogelijk contact met ons op, bij voorkeur via{' '}
+                Ben je niet tevreden? Neem dan zo snel mogelijk contact met me op, bij voorkeur via{' '}
                 <a href="mailto:info@zenspa.nl" className="text-accent underline underline-offset-2">info@zenspa.nl</a>.
-                Wij nemen iedere klacht serieus en streven ernaar deze binnen vijf werkdagen op te lossen.
+                Ik neem iedere klacht serieus en streef ernaar deze binnen vijf werkdagen op te lossen.
               </p>
 
               <h2>11. Toepasselijk recht</h2>

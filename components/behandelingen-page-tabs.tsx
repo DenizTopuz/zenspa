@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 const TABS = [
   { key: 'gezicht',  label: 'Gezicht'  },
-  { key: 'lichaam',  label: 'Spa pedicure'  },
+  { key: 'lichaam',  label: 'Pedicure' },
   { key: 'pmu',      label: 'PMU'      },
   { key: 'ontharen', label: 'Ontharen' },
 ]
@@ -86,14 +86,14 @@ export function BehandelingenPageTabs() {
   }
 
   const bar = (
-    <div className="flex w-full rounded-full bg-accent/10 p-1.5">
+    <div className="flex w-full gap-1 rounded-full bg-accent/10 p-1">
       {TABS.map(({ key, label }) => (
         <a
           key={key}
           href={`#${key}`}
           onClick={() => handleClick(key)}
           className={cn(
-            'flex flex-1 items-center justify-center rounded-full py-4.5 text-[14px] font-semibold leading-none transition-all duration-200',
+            'flex min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full px-2 py-3 text-[14px] font-semibold leading-none transition-all duration-200',
             active === key
               ? 'bg-accent text-white shadow-sm'
               : 'text-foreground/45',
@@ -120,7 +120,7 @@ export function BehandelingenPageTabs() {
           'sm:hidden z-40',
           stuck
             ? 'fixed left-0 right-0 bg-background/95 backdrop-blur-md shadow-[0_1px_0_rgba(0,0,0,0.06)] px-4 py-4'
-            : 'px-5 pt-6 pb-5',
+            : 'px-5 pt-6 pb-3',
         )}
         style={stuck ? { top: headerH } : undefined}
       >

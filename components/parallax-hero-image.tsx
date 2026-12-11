@@ -28,7 +28,7 @@ export function ParallaxHeroImage() {
     >
       <Image
         src="/hero.jpeg"
-        alt="Zen Spa — luxe wellnessbehandelingen"
+        alt="Zen Spa — schoonheidsbehandelingen in Almere Buiten"
         fill
         priority
         quality={90}

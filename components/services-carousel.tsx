@@ -63,7 +63,8 @@ function Card({ service, cardW }: { service: ServiceCategory; cardW: number }) {
   const imgH = Math.round(cardW * 1.3)
   return (
     <Link
-      href="/behandelingen"
+      href={`/behandelingen#${service.slug}`}
+      draggable={false}
       className="group relative shrink-0 overflow-hidden rounded-3xl bg-secondary/30
                  transition-all duration-300 ease-out
                  hover:-translate-y-1.5
@@ -153,11 +154,14 @@ export function ServicesCarousel({ services }: { services: ServiceCategory[] }) 
     pointerStartX.current = e.clientX
     didDrag.current = false
     setPaused(true)
-    e.currentTarget.setPointerCapture(e.pointerId)
   }
-  const onPointerMove = (e: React.PointerEvent) => {
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (pointerStartX.current === null) return
-    if (Math.abs(e.clientX - pointerStartX.current) > 5) didDrag.current = true
+    // Pas capturen zodra er echt gesleept wordt — anders vangt de container de klik op de kaart af
+    if (!didDrag.current && Math.abs(e.clientX - pointerStartX.current) > 5) {
+      didDrag.current = true
+      e.currentTarget.setPointerCapture(e.pointerId)
+    }
   }
   const onPointerUp = (e: React.PointerEvent) => {
     if (pointerStartX.current === null) return
@@ -191,7 +195,7 @@ export function ServicesCarousel({ services }: { services: ServiceCategory[] }) 
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-4">
             <span className="text-[14px] font-semibold tracking-[0.18em] text-accent uppercase">
-              Wat we aanbieden
+              Wat ik aanbied
             </span>
             <h2
               id="services-heading"

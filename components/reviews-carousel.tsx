@@ -80,7 +80,7 @@ export function ReviewsCarousel() {
             id="reviews-heading"
             className="font-heading text-[40px] leading-[1.05] tracking-tight md:text-[54px] lg:text-[68px] xl:text-[80px]"
           >
-            Woorden van onze gasten
+            Wat klanten zeggen
           </h2>
           <p className="max-w-[560px] text-[17px] leading-[1.85] text-muted-foreground">
             Echte ervaringen van mensen die kwamen ontspannen — en vertrokken als herboren.

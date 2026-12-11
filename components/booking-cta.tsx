@@ -70,7 +70,7 @@ export function BookingCTA({ underFooter = false }: { underFooter?: boolean }) {
           Jouw Behandeling Wacht.
         </h2>
         <p className="mx-auto mt-6 max-w-[480px] text-[17px] leading-[1.8] text-white/70">
-          Soms zijn er nog dezelfde dag afspraken beschikbaar. Reserveer jouw moment en laat de rest aan ons over.
+          Soms zijn er nog dezelfde dag afspraken beschikbaar. Reserveer jouw moment en laat de rest aan mij over.
         </p>
         <Link
           href="/boeken"

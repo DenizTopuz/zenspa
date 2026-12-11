@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
             <li><strong>Tijd:</strong> ${time}</li>
           </ul>
           <p>Wil je toch een afspraak maken? Ga naar <a href="https://zenspa.nl/boeken">zenspa.nl/boeken</a>.</p>
-          <p>Met vriendelijke groet,<br/>Zen Spa · House of Beauty</p>
+          <p>Met vriendelijke groet,<br/>Çigdem · Zen Spa</p>
         `,
       }).catch((e: unknown) => console.error('Email error:', e)),
       resend.emails.send({

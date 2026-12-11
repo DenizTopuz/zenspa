@@ -55,7 +55,7 @@ export function ContactSection({ className }: { className?: string }) {
                   <Clock className="h-4 w-4 shrink-0 text-white/50" aria-hidden />
                   <p className="text-[11px] font-semibold tracking-[0.14em] text-white/50 uppercase">Openingstijden</p>
                 </div>
-                <p className="text-[14px] leading-[1.5] text-white/80">Ma · 09:30–14:30 & 17:30–22:00<br />Di, Vr · 09:00–14:30</p>
+                <p className="text-[14px] leading-[1.5] text-white/80">Ma · 09:30–21:00<br />Di, Vr · 09:00–14:30</p>
               </div>
             </div>
           </div>
@@ -73,14 +73,14 @@ export function ContactSection({ className }: { className?: string }) {
             Neem contact op
           </h2>
           <p className="mt-5 max-w-[480px] text-[17px] leading-[1.85] text-muted-foreground">
-            Vul het formulier in en wij nemen zo snel mogelijk contact met je op om jouw afspraak in te plannen.
+            Vul het formulier in, dan neem ik zo snel mogelijk contact met je op om jouw afspraak in te plannen.
           </p>
 
           {submitted ? (
             <div className="mt-10 rounded-3xl bg-accent/10 px-8 py-10 text-center">
               <p className="font-heading text-[28px] tracking-tight text-accent">Bedankt!</p>
               <p className="mt-3 text-[16px] text-muted-foreground">
-                We hebben je bericht ontvangen en nemen zo snel mogelijk contact op.
+                Ik heb je bericht ontvangen en neem zo snel mogelijk contact op.
               </p>
             </div>
           ) : (
@@ -102,7 +102,7 @@ export function ContactSection({ className }: { className?: string }) {
               </label>
               <textarea
                 name="message"
-                placeholder="Vertel ons waarvoor je een afspraak wilt maken…"
+                placeholder="Vertel me waarvoor je een afspraak wilt maken…"
                 rows={5}
                 className={`${inputCls} resize-none`}
               />

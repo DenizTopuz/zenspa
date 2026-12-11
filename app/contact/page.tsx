@@ -33,7 +33,7 @@ const infoItems = [
   {
     icon: <Clock className="h-6 w-6 text-foreground/60" aria-hidden />,
     label: 'Openingstijden',
-    value: 'Ma · 09:30–14:30 & 17:30–22:00\nDi, Vr · 09:00–14:30',
+    value: 'Ma · 09:30–21:00\nDi, Vr · 09:00–14:30',
     href: null,
   },
 ]
@@ -58,7 +58,7 @@ export default function ContactPage() {
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/52 to-black/80" />
-          <div className="relative z-10 w-full pt-20 pb-44 text-center text-white md:pt-28 md:pb-56">
+          <div className="relative z-10 w-full px-5 pt-20 pb-44 text-center text-white md:px-6 md:pt-28 md:pb-56">
             <p className="mb-3 text-[16px] font-semibold tracking-[0.22em] text-white/60 uppercase">
               Zen Spa · Almere
             </p>
@@ -66,7 +66,7 @@ export default function ContactPage() {
               Contact
             </h1>
             <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.85] text-white/68">
-              Maak een afspraak of stel een vraag — wij reageren binnen één werkdag.
+              Maak een afspraak of stel een vraag — ik reageer binnen één werkdag.
             </p>
           </div>
         </section>
@@ -130,7 +130,7 @@ export default function ContactPage() {
             <div className="mb-10 flex items-end justify-between gap-6">
               <div>
                 <h2 className="font-heading text-[40px] leading-[1.05] tracking-tight md:text-[54px]">
-                  Volg ons op Instagram
+                  Volg mij op Instagram
                 </h2>
                 <p className="mt-2 text-[17px] text-muted-foreground">@cigdemzenspa</p>
               </div>

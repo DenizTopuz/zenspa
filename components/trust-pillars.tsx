@@ -5,14 +5,14 @@ const items = [
   { icon: Leaf,       label: 'Natuurlijke producten' },
   { icon: Lock,       label: 'Privacy' },
   { icon: Sparkles,   label: '25+ behandelingen' },
-  { icon: Clock,      label: '20+ jaar ervaring' },
+  { icon: Clock,      label: '25+ jaar ervaring' },
   { icon: Users,      label: '1000+ tevreden klanten' },
 ]
 
 export function TrustPillars() {
   return (
     <section
-      aria-label="Onze kernwaarden"
+      aria-label="Kernwaarden"
       className="relative z-10 -mt-32 overflow-hidden rounded-t-[40px] bg-background pb-10 md:-mt-48 md:rounded-t-[112px] md:pb-6"
     >
       <div className="relative overflow-hidden pt-12 pb-0 md:py-16">

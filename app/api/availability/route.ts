@@ -1,26 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { getTreatmentBySlug, getTotalSlotMinutes } from '@/lib/behandelingen-data'
+import { SCHEDULE } from '@/lib/opening-hours'
 
 const TZ = 'Europe/Amsterdam'
 const MIN_LEAD_MS = 2 * 60 * 60 * 1000
 const MAX_DAYS_AHEAD = 60
-
-type Window = { openH: number; openM: number; closeH: number; closeM: number }
-
-// Ma: 09:30–14:30 en 17:30–22:00 | Di: 09:00–14:30 | Vr: 09:00–14:30
-const SCHEDULE: Record<number, Window[]> = {
-  1: [ // Maandag
-    { openH: 9,  openM: 30, closeH: 14, closeM: 30 },
-    { openH: 17, openM: 30, closeH: 22, closeM: 0  },
-  ],
-  2: [ // Dinsdag
-    { openH: 9, openM: 0, closeH: 14, closeM: 30 },
-  ],
-  5: [ // Vrijdag
-    { openH: 9, openM: 0, closeH: 14, closeM: 30 },
-  ],
-}
 
 function amsterdamDow(dateStr: string): number {
   const date = new Date(`${dateStr}T12:00:00Z`)

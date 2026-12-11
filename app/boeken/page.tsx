@@ -9,6 +9,7 @@ import Image from 'next/image'
 import { ZenSpaLogo } from '@/components/logo'
 import { DATA, getTreatmentBySlug, type Treatment, type TabKey } from '@/lib/behandelingen-data'
 import { cn } from '@/lib/utils'
+import { BUSINESS_DAYS } from '@/lib/opening-hours'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const TZ = 'Europe/Amsterdam'
@@ -51,7 +52,7 @@ function formatDateLong(dateStr: string) {
 function isBusinessDay(dateStr: string): boolean {
   const [y, m, d] = dateStr.split('-').map(Number)
   const dow = new Date(y, m - 1, d).getDay() // 0=Sun
-  return dow === 1 || dow === 2 || dow === 5 // Mon Tue Fri
+  return BUSINESS_DAYS.has(dow) // Ma, Di, Vr
 }
 
 
@@ -438,7 +439,7 @@ function DateTimeStep({ treatment, selectedDate, selectedSlot, onDateSelect, onS
     <div className="space-y-6">
       <div>
         <h2 className="font-heading text-[28px] leading-tight tracking-tight md:text-[36px]">Kies een datum & tijd</h2>
-        <p className="mt-1 text-[15px] text-foreground/68">We zijn open op <strong>maandag, dinsdag en vrijdag</strong>.</p>
+        <p className="mt-1 text-[15px] text-foreground/68">Ik ben open op <strong>maandag, dinsdag en vrijdag</strong>.</p>
       </div>
 
       <DateStrip selectedDate={selectedDate} onDateSelect={onDateSelect} treatmentSlug={treatment.slug} />
@@ -599,7 +600,7 @@ function ConfirmStep({ treatment, slotStart }: { treatment: Treatment; slotStart
       <div>
         <h2 className="font-heading text-[32px] tracking-tight md:text-[40px]">Aanvraag ontvangen!</h2>
         <p className="mt-3 text-[16px] text-foreground/55">
-          We nemen zo snel mogelijk contact met je op om de afspraak te bevestigen.
+          Ik neem zo snel mogelijk contact met je op om de afspraak te bevestigen.
         </p>
       </div>
 

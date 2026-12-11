@@ -23,21 +23,14 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Gezichtsbehandelingen',
     tagline: 'Op maat afgestemd op jouw huid en doelen',
     description:
-      'Van een snelle opfrisser tot een uitgebreid huidverzorgingsritueel — elke behandeling wordt afgestemd op jouw huidtype. Wij werken met hoogwaardige producten voor een resultaat dat je écht ziet.',
+      'Van een snelle opfrisser tot een uitgebreid huidverzorgingsritueel — elke behandeling wordt afgestemd op jouw huidtype. Ik werk met hoogwaardige producten voor een resultaat dat je écht ziet.',
     image: '/svc-gezicht.jpg',
     imgPos: '60% 35%',
     popular: true,
     treatments: [
       {
-        name: 'Mini Zen Moment',
-        price: '€30',
-        duration: '30 min',
-        results: 'Directe hydratatie en opfrissing voor een stralende huid.',
-        downtime: 'Geen downtime.',
-      },
-      {
         name: 'Basis Gezichtsbehandeling',
-        price: '€62,50',
+        price: '€72,50',
         duration: '50 min',
         results: 'Gezuiverde, verzorgde huid na peeling, stomen en het verwijderen van mee-eters.',
         downtime: 'Geen downtime.',
@@ -46,12 +39,12 @@ export const serviceCategories: ServiceCategory[] = [
         name: 'Classic Gezichtsbehandeling',
         price: '€70',
         duration: '80 min',
-        results: 'Stralende huid na 1 sessie. Onze meest geliefde behandeling.',
+        results: 'Stralende huid na 1 sessie. De meest geliefde behandeling.',
         downtime: 'Geen downtime.',
       },
       {
         name: 'Deluxe Gezichtsbehandeling',
-        price: '€85',
+        price: '€95',
         duration: '120 min',
         results: 'De ultieme verwenning met extra masker, massage en verwennende stappen.',
         downtime: 'Geen downtime.',
@@ -71,8 +64,8 @@ export const serviceCategories: ServiceCategory[] = [
     tagline: 'Verzorgde voeten, van scrub tot nagels',
     description:
       'Een volledige voetverzorging met exfoliërende scrub voor zijdezachte voeten en verzorgde nagels. Een moment van rust, alleen voor jou.',
-    image: '/svc-lichaam.jpg',
-    imgPos: '35% 45%',
+    image: '/lb-pedicure.jpg',
+    imgPos: '55% 55%',
     popular: false,
     treatments: [
       {
@@ -137,8 +130,8 @@ export const serviceCategories: ServiceCategory[] = [
     tagline: 'Snel, effectief en zijdezacht',
     description:
       'Professionele ontharing van gezichtszones — snel, hygiënisch en zonder gedoe. Ideaal als aanvulling op een gezichtsbehandeling of als losse sessie.',
-    image: '/ontharen.jpg',
-    imgPos: '55% 45%',
+    image: '/oth-ontharen.jpg',
+    imgPos: '40% 35%',
     popular: false,
     treatments: [
       {

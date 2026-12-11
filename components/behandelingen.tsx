@@ -215,7 +215,7 @@ export function Behandelingen() {
         {/* Header — centered */}
         <div className="mb-14 flex flex-col items-center gap-5 text-center">
           <span className="text-[14px] font-semibold tracking-[0.18em] text-accent uppercase">
-            Ons aanbod
+            Mijn aanbod
           </span>
           <h2
             id="behandelingen-heading"
@@ -224,7 +224,7 @@ export function Behandelingen() {
             Behandelingen
           </h2>
           <p className="max-w-[600px] text-[17px] leading-[1.85] text-muted-foreground">
-            Professionele schoonheidsbehandelingen in Almere Buiten — van gezichtsverzorging en permanente make-up tot ontharing. Meer dan 20 jaar ervaring.
+            Professionele schoonheidsbehandelingen in Almere Buiten — van gezichtsverzorging en permanente make-up tot ontharing. Meer dan 25 jaar ervaring.
           </p>
         </div>
 
@@ -237,7 +237,7 @@ export function Behandelingen() {
         {/* Inline pill tab bar (mobile, not yet stuck) */}
         <div ref={tabWrapRef} className={cn('sm:hidden', stuck ? '' : 'mb-6')}>
           {!stuck && (
-            <div className="flex w-full rounded-full bg-accent/10 p-1.5">
+            <div className="flex w-full gap-1 rounded-full bg-accent/10 p-1">
               {TABS.map(({ key, label, labelMobile }) => (
                 <a
                   key={key}
@@ -248,7 +248,7 @@ export function Behandelingen() {
                     setTimeout(() => { clickLock.current = false }, 1200)
                   }}
                   className={cn(
-                    'flex flex-1 cursor-pointer items-center justify-center rounded-full py-4 text-[14px] font-semibold leading-none transition-all duration-200',
+                    'flex min-w-0 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-2 py-3 text-[14px] font-semibold leading-none transition-all duration-200',
                     active === key ? 'bg-accent text-white shadow-sm' : 'text-foreground/45',
                   )}
                 >
@@ -265,7 +265,7 @@ export function Behandelingen() {
             className="fixed left-0 right-0 z-40 bg-background/95 backdrop-blur-md shadow-[0_1px_0_rgba(0,0,0,0.06)] px-4 py-3 sm:hidden"
             style={{ top: headerH }}
           >
-            <div className="flex w-full rounded-full bg-accent/10 p-1.5">
+            <div className="flex w-full gap-1 rounded-full bg-accent/10 p-1">
               {TABS.map(({ key, label, labelMobile }) => (
                 <a
                   key={key}
@@ -276,7 +276,7 @@ export function Behandelingen() {
                     setTimeout(() => { clickLock.current = false }, 1200)
                   }}
                   className={cn(
-                    'flex flex-1 cursor-pointer items-center justify-center rounded-full py-4 text-[14px] font-semibold leading-none transition-all duration-200',
+                    'flex min-w-0 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-2 py-3 text-[14px] font-semibold leading-none transition-all duration-200',
                     active === key ? 'bg-accent text-white shadow-sm' : 'text-foreground/45',
                   )}
                 >

@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import type { BookingRow } from '@/lib/supabase/types'
 
 const GEZICHT_SLUGS = new Set([
-  'mini-zen-moment','basis-gezichtsbehandeling','classic-gezichtsbehandeling',
+  'basis-gezichtsbehandeling','classic-gezichtsbehandeling',
   'deluxe-gezichtsbehandeling','herenbehandeling','65-plus-behandeling',
   'tienerbehandeling','microneedling','galvanic-spa',
 ])

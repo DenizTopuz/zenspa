@@ -31,7 +31,7 @@ const CAT: Record<string, {
     idealFor: ['Droge of gecombineerde huid', 'Zichtbaar vermoeid uiterlijk', 'Eerste huidverzorgingsritueel'],
     pullQuote: 'Ideaal voor wie dagelijks de belasting van stress, zonlicht en omgeving voelt — en eindelijk een huid wil die straalt van binnenuit.',
     heading: 'Zichtbaar Resultaat voor Langdurige Straling',
-    body: 'Onze gezichtsbehandelingen zijn zorgvuldig samengesteld om jouw huid op diepte te verzorgen. Met professionele producten en gerichte technieken werken onze specialisten aan een stralende, gezonde huid.',
+    body: 'Mijn gezichtsbehandelingen zijn zorgvuldig samengesteld om jouw huid op diepte te verzorgen. Met professionele producten en gerichte technieken werk ik aan een stralende, gezonde huid.',
     steps: [
       { title: 'Huidanalyse', description: 'Grondige analyse van jouw huidtype en eventuele aandachtspunten.' },
       { title: 'Reiniging & Peeling', description: 'Diepe reiniging verwijdert onzuiverheden en dode huidcellen voor een heldere basis.' },
@@ -45,14 +45,14 @@ const CAT: Record<string, {
     idealFor: ['Vermoeide of ruwe voeten', 'Droge hielen', 'Verwenmoment voor jezelf'],
     pullQuote: 'Jouw voeten dragen je de hele dag — ze verdienen een moment van aandacht en rust.',
     heading: 'Echte Ontspanning, van Top tot Teen',
-    body: 'Onze Spa pedicure combineert voetverzorging met een exfoliërende scrub en een verwennend moment van rust. Zo sta je weer stevig en zacht op je voeten.',
+    body: 'Mijn Spa pedicure combineert voetverzorging met een exfoliërende scrub en een verwennend moment van rust. Zo sta je weer stevig en zacht op je voeten.',
     steps: [
       { title: 'Intake & Voorbereiding', description: 'Kort intakegesprek over jouw wensen en eventuele gevoeligheden.' },
       { title: 'Voetbad & Scrub', description: 'Een zachte scrub verwijdert dode huidcellen en bereidt de voeten voor op verzorging.' },
       { title: 'Verzorging', description: 'Nagels en huid worden zorgvuldig verzorgd met professionele producten.' },
       { title: 'Afsluiting', description: 'Kalmerende hydratatie voor een zijdezacht gevoel dat de hele dag aanhoudt.' },
     ],
-    marquee: 'Op maat · Kwalitatieve producten · Privé behandelkamer · Gecertificeerde specialisten · Op maat · Kwalitatieve producten · Privé behandelkamer · Gecertificeerde specialisten',
+    marquee: 'Op maat · Kwalitatieve producten · Privé behandelkamer · Gecertificeerd schoonheidsspecialiste · Op maat · Kwalitatieve producten · Privé behandelkamer · Gecertificeerd schoonheidsspecialiste',
   },
   PMU: {
     frequency: '6–8 weken na touchup',
@@ -60,7 +60,7 @@ const CAT: Record<string, {
     idealFor: ['Wenkbrauwen die nagroeien', 'Gespaard opstaan', 'Subtiele, tijdloze look'],
     pullQuote: 'Tijdloze schoonheid begint met de details die je elke dag draagt — subtiel, verfijnd en altijd raak.',
     heading: 'Subtiel Resultaat dat de Tand des Tijds Doorstaat',
-    body: 'Permanente make-up door gecertificeerde PMU-specialisten: subtiel, tijdloos en perfect afgestemd op jouw gezichtskenmerken en kleurtype. Huidveilige pigmenten voor een natuurlijk resultaat.',
+    body: 'Permanente make-up door Çigdem, gecertificeerd PMU-specialist met GGD-vergunning: subtiel, tijdloos en perfect afgestemd op jouw gezichtskenmerken en kleurtype. Huidveilige pigmenten voor een natuurlijk resultaat.',
     steps: [
       { title: 'Consultatie & Ontwerp', description: 'Uitgebreid gesprek over jouw wensen, gezichtsanalyse en kleuradvies.' },
       { title: 'Verdoving', description: 'Topicale verdoving zorgt voor een zo comfortabel mogelijke sessie.' },
@@ -74,7 +74,7 @@ const CAT: Record<string, {
     idealFor: ['Fijn of grof haar', 'Gevoelige huid', 'Alle lichaamszones'],
     pullQuote: 'Professioneel ontharen — snel, effectief en met oog voor elk detail en jouw comfort.',
     heading: 'Snel Klaar, Lang Glad',
-    body: 'Professionele ontharing door ervaren specialisten, met oog voor detail en comfort. Wij werken snel en hygiënisch voor een optimaal resultaat.',
+    body: 'Professionele ontharing door een ervaren schoonheidsspecialiste, met oog voor detail en comfort. Ik werk snel en hygiënisch voor een optimaal resultaat.',
     steps: [
       { title: 'Intake', description: 'Korte controle op huidgevoeligheid en eventuele contra-indicaties.' },
       { title: 'Reiniging', description: 'De huid wordt voorbereid voor optimaal resultaat en minimale irritatie.' },
@@ -324,7 +324,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             {/* Steps */}
             <div>
               <Reveal>
-                <p className="mb-3 text-[11px] font-semibold tracking-[0.22em] text-accent uppercase">Ons Proces</p>
+                <p className="mb-3 text-[11px] font-semibold tracking-[0.22em] text-accent uppercase">Mijn werkwijze</p>
                 <h2 className="font-heading text-[36px] leading-[1.1] tracking-tight md:text-[48px]">
                   Hoe Het Ritueel Werkt
                 </h2>

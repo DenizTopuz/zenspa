@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from "next/image"
 import {
   BadgeCheck, Leaf, Lock, Sparkles, Users,
-  Clock, ArrowRight, Check, ChevronDown,
+  Clock, ArrowRight, Check, ChevronDown, ShieldCheck,
 } from "lucide-react"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
@@ -14,62 +14,41 @@ import { CtaBand } from "@/components/cta-band"
 import { Behandelingen } from "@/components/behandelingen"
 import { ReviewsCarousel } from "@/components/reviews-carousel"
 import { FaqSection } from "@/components/faq-section"
-import { KerstBanner } from "@/components/kerst-banner"
 import { serviceCategories } from "@/lib/services-data"
+import { faqs } from "@/lib/faq-data"
 
 const marqueeItems = [
   { icon: BadgeCheck, label: "Gecertificeerd" },
   { icon: Leaf,       label: "Natuurlijke producten" },
   { icon: Lock,       label: "Privacy" },
   { icon: Sparkles,   label: "25+ behandelingen" },
-  { icon: Clock,      label: "20+ jaar ervaring" },
+  { icon: Clock,      label: "25+ jaar ervaring" },
+  { icon: ShieldCheck, label: "GGD-vergunning PMU" },
   { icon: Users,      label: "1000+ tevreden klanten" },
 ]
 
 
 const processSteps = [
-  { num: "01", title: "Kies jouw behandeling", desc: "Blader door ons aanbod en kies de behandeling die het beste bij jou past — wij helpen je graag." },
-  { num: "02", title: "Maak een afspraak",     desc: "Boek eenvoudig online of bel ons. Wij zorgen voor een passend tijdstip in jouw drukke agenda." },
+  { num: "01", title: "Kies jouw behandeling", desc: "Blader door mijn aanbod en kies de behandeling die het beste bij jou past — ik help je graag." },
+  { num: "02", title: "Maak een afspraak",     desc: "Boek eenvoudig online of bel me. Samen vinden we een tijdstip dat in jouw agenda past." },
   { num: "03", title: "Beleef het moment",     desc: "Geniet van jouw behandeling in een rustige, persoonlijke omgeving in Almere Buiten." },
   { num: "04", title: "Voel het verschil",     desc: "Ga de deur uit als een nieuwe vrouw — opgeladen, stralend en klaar voor wat er ook op je wacht." },
 ]
 
 
 export const metadata = {
-  title: 'Zen Spa — Schoonheidssalon & Huidtherapie in Almere Buiten',
-  description: 'Zen Spa in Almere Buiten — professionele huidverzorging, permanente make-up en pedicure. Çigdem, gecertificeerd schoonheidsspecialiste met 20+ jaar ervaring. Online afspraken mogelijk vanaf €30.',
+  title: 'Zen Spa — Schoonheidssalon in Almere Buiten',
+  description: 'Zen Spa in Almere Buiten — professionele huidverzorging, permanente make-up en pedicure. Çigdem, gecertificeerd schoonheidsspecialiste met 25+ jaar ervaring. Online afspraken mogelijk.',
 }
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Moet ik vooraf reserveren bij Zen Spa?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Ja — wij adviseren minimaal 48 uur van tevoren te boeken. Same-day afspraken zijn soms beschikbaar via onze online agenda of telefonisch op 06 53 20 77 29.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'Wat kost een gezichtsbehandeling bij Zen Spa in Almere Buiten?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Gezichtsbehandelingen bij Zen Spa starten vanaf €30 (Mini Zen Moment, 30 min). De Classic Gezichtsbehandeling kost €70 (80 min). De Deluxe Gezichtsbehandeling €85 (120 min) en Microneedling €95 (60 min).' },
-    },
-    {
-      '@type': 'Question',
-      name: 'Kan ik een cadeaubon kopen bij Zen Spa?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Ja! Cadeaubonnen zijn verkrijgbaar voor elk bedrag of voor een specifieke behandeling — ideaal als cadeau voor een verjaardag of moederdag. Neem contact op via info@zenspa.nl.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'Wat is het annuleringsbeleid van Zen Spa?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Annuleringen tot 24 uur voor aanvang zijn kosteloos. Bij latere annulering of no-show brengen wij 50% van de behandelkosten in rekening.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'Wanneer zie ik resultaat na een behandeling bij Zen Spa?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Veel klanten merken direct na de behandeling een verschil. Voor behandelingen zoals Microneedling of Permanente Make-up zijn meerdere sessies aanbevolen voor het beste en meest duurzame resultaat.' },
-    },
-  ],
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 }
 
 // ─── Shared micro-components ──────────────────────────────────────────────────
@@ -141,7 +120,7 @@ function Hero() {
 
 function Pillars() {
   return (
-    <section aria-label="Onze kernwaarden" className="relative z-10 -mt-32 overflow-hidden rounded-t-[40px] bg-background pb-4 md:-mt-48 md:rounded-t-[112px] md:pb-6">
+    <section aria-label="Kernwaarden" className="relative z-10 -mt-32 overflow-hidden rounded-t-[40px] bg-background pb-4 md:-mt-48 md:rounded-t-[112px] md:pb-6">
       <div className="relative overflow-hidden py-6 md:py-16">
         {/* Fade left */}
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-48 bg-gradient-to-r from-background to-transparent md:w-72" aria-hidden />
@@ -169,7 +148,7 @@ const statsItems = [
   { target: 1000, suffix: '+', label: 'Klanten verwelkomd' },
   { target: 98,   suffix: '%', label: 'Klanttevredenheid' },
   { target: 100,  suffix: '%', label: 'Gecertificeerd' },
-  { target: 20,   suffix: '+', label: 'Jaar ervaring' },
+  { target: 25,   suffix: '+', label: 'Jaar ervaring' },
 ]
 
 function Stats() {
@@ -206,7 +185,7 @@ function About() {
           {/* Text column */}
           <div className="flex flex-col gap-8">
             <Reveal>
-              <span className="text-[14px] font-semibold tracking-[0.18em] text-accent uppercase">Onze filosofie</span>
+              <span className="text-[14px] font-semibold tracking-[0.18em] text-accent uppercase">Mijn filosofie</span>
             </Reveal>
             <Reveal delay={80}>
               <h2
@@ -220,18 +199,18 @@ function About() {
             <Reveal delay={140}>
               <p className="text-[17px] leading-[1.85] text-muted-foreground md:text-[18px]">
                 Sommige plekken zijn ontworpen om indruk te maken. Zen Spa is ontworpen om te herstellen.
-                Wij meten succes niet in hoe een bezoek eruitziet, maar in hoe jij je voelt als je vertrekt —
+                Ik meet succes niet in hoe een bezoek eruitziet, maar in hoe jij je voelt als je vertrekt —
                 lichter, helderder en meer verbonden met jezelf.
               </p>
             </Reveal>
             <Reveal delay={190}>
               <ul className="flex flex-col gap-4">
                 {[
-                  "Gecertificeerde specialist met 20+ jaar ervaring in Almere",
+                  "Gecertificeerd schoonheidsspecialiste met 25+ jaar ervaring in Almere",
                   "100% natuurlijke en biologische producten",
-                  "Private behandelkamers — jouw moment, zonder afleiding",
+                  "Private behandelkamer — jouw moment, zonder afleiding",
                 ].map((item) => (
-                  <li key={item} className="flex items-center gap-4 text-[17px]">
+                  <li key={item} className="flex items-center gap-4 text-[17px] text-muted-foreground md:text-[18px]">
                     <span
                       aria-hidden
                       className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent"
@@ -287,15 +266,15 @@ function About() {
                       style={{ fontSize: "8px", fontWeight: 600, letterSpacing: "0.32em" }}
                     >
                       <textPath href="#stamp-arc" startOffset="0%">
-                        20+ JAAR ERVARING   ·
+                        25+ JAAR ERVARING   ·
                       </textPath>
                       <textPath href="#stamp-arc" startOffset="50%">
-                        20+ JAAR ERVARING   ·
+                        25+ JAAR ERVARING   ·
                       </textPath>
                     </text>
                   </svg>
                   <div className="flex items-center justify-center">
-                    <span className="font-heading text-[48px] leading-none md:text-[58px]">20</span>
+                    <span className="font-heading text-[48px] leading-none md:text-[58px]">25</span>
                     <span className="font-heading text-[22px] leading-none md:text-[26px] self-center pb-1">+</span>
                   </div>
                 </div>
@@ -305,7 +284,7 @@ function About() {
               <div className="absolute bottom-5 left-5 right-5 flex items-center gap-4 rounded-2xl bg-black/42 px-6 py-5 backdrop-blur-md md:px-8 md:py-6">
                 <Sparkles className="h-6 w-6 shrink-0 text-white/70 md:h-7 md:w-7" aria-hidden />
                 <p className="text-[15px] font-medium leading-snug text-white md:text-[17px]">
-                  Wij doen niet aan snelle oplossingen. Wij doen aan diepe rust.
+                  Ik doe niet aan snelle oplossingen. Ik geef je echte rust.
                 </p>
               </div>
             </div>
@@ -330,8 +309,8 @@ function Process() {
             id="process-heading"
             className="font-heading text-[36px] leading-[1.06] tracking-tight text-white md:text-[68px]"
           >
-            Jouw weg naar{" "}
-            <em className="not-italic text-white/65">wellness</em>
+            Zo kom je even{" "}
+            <em className="not-italic text-white/65">tot rust</em>
           </h2>
         </Reveal>
 
@@ -366,7 +345,6 @@ export default function Page() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Pillars />
-        <KerstBanner />
         <About />
         <Stats />
         <ServicesCarousel services={serviceCategories} />

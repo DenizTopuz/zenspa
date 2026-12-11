@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const STEPS = [
   { title: 'Kies je cadeau', text: 'Kies een behandeling of een bedrag naar keuze.' },
   { title: 'Stuur een bericht', text: 'Je opent WhatsApp met een ingevuld bericht aan Zen Spa.' },
-  { title: 'Wij regelen de rest', text: 'We stemmen samen de details van de bon af.' },
+  { title: 'Ik regel de rest', text: 'Samen stemmen we de details van de bon af.' },
 ]
 
 export default function CadeaubonPage() {
@@ -38,7 +38,7 @@ export default function CadeaubonPage() {
                   Geef een cadeaubon cadeau
                 </h2>
                 <p className="max-w-[560px] text-[16px] leading-[1.7] text-muted-foreground">
-                  Mooi voor de feestdagen, een verjaardag of gewoon omdat het kan. Vraag ook naar onze actuele kerstactie.
+                  Mooi voor een verjaardag, Moederdag of gewoon omdat het kan.
                 </p>
               </Reveal>
 

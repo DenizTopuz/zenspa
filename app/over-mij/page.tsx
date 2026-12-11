@@ -15,7 +15,7 @@ import { getAllTreatments } from '@/lib/behandelingen-data'
 
 export const metadata = {
   title: 'Over Çigdem — Schoonheidsspecialiste & oprichter van Zen Spa Almere Buiten',
-  description: 'Maak kennis met Çigdem, gecertificeerd schoonheidsspecialiste en oprichter van Zen Spa in Almere Buiten. Meer dan 20 jaar ervaring in gezichtsbehandelingen, permanente make-up (PMU) en huidverzorging.',
+  description: 'Maak kennis met Çigdem, gecertificeerd schoonheidsspecialiste en oprichter van Zen Spa in Almere Buiten. Meer dan 25 jaar ervaring in gezichtsbehandelingen, permanente make-up (PMU) en huidverzorging.',
 }
 
 const personSchema = {
@@ -23,7 +23,7 @@ const personSchema = {
   '@type': 'Person',
   name: 'Çigdem',
   jobTitle: 'Gecertificeerd schoonheidsspecialiste & PMU-specialist',
-  description: 'Oprichter van Zen Spa in Almere Buiten. Meer dan 20 jaar ervaring in huidverzorging, gezichtsbehandelingen en permanente make-up. Gecertificeerd schoonheidsspecialiste en erkend wellness-specialist.',
+  description: 'Oprichter van Zen Spa in Almere Buiten. Meer dan 25 jaar ervaring in huidverzorging, gezichtsbehandelingen en permanente make-up. Gecertificeerd schoonheidsspecialiste en erkend schoonheidsspecialist.',
   worksFor: {
     '@type': 'BeautySalon',
     name: 'Zen Spa',
@@ -41,7 +41,6 @@ const personSchema = {
     'permanente make-up',
     'microneedling',
     'galvanic spa',
-    'huidtherapie',
     'wenkbrauwpigmentatie',
     'lippigmentatie',
   ],
@@ -91,7 +90,7 @@ export default function OverMijPage() {
                 {
                   icon: <Clock className="h-7 w-7 text-accent" aria-hidden />,
                   title: 'Al sinds 2004 in Almere',
-                  body: 'Meer dan 20 jaar toewijding aan huidverzorging en welzijn voor vrouwen in Almere Buiten en omgeving.',
+                  body: 'Meer dan 25 jaar toewijding aan huidverzorging en welzijn voor vrouwen in Almere Buiten en omgeving.',
                 },
                 {
                   icon: <CalendarDays className="h-7 w-7 text-accent" aria-hidden />,
@@ -135,7 +134,7 @@ export default function OverMijPage() {
                   <div className="absolute bottom-5 left-5 right-5 flex items-center gap-4 rounded-2xl bg-black/42 px-6 py-5 backdrop-blur-md md:px-8 md:py-6">
                     <Sparkles className="h-6 w-6 shrink-0 text-white/70 md:h-7 md:w-7" aria-hidden />
                     <p className="text-[15px] font-medium leading-snug text-white md:text-[17px]">
-                      Gecertificeerd in huidverzorging, PMU en wellness.
+                      Gecertificeerd in huidverzorging en PMU, met GGD-vergunning.
                     </p>
                   </div>
                 </div>
@@ -152,7 +151,7 @@ export default function OverMijPage() {
                       </text>
                     </svg>
                     <div className="flex flex-col items-center leading-none">
-                      <span className="font-heading text-[20px] font-black tracking-wide text-accent">20+</span>
+                      <span className="font-heading text-[20px] font-black tracking-wide text-accent">25+</span>
                       <span className="font-heading text-[13px] font-black tracking-widest text-accent uppercase">jaar</span>
                     </div>
                   </div>
@@ -168,12 +167,12 @@ export default function OverMijPage() {
               </Reveal>
               <Reveal delay={100}>
                 <p className="text-[17px] leading-[1.85] text-muted-foreground md:text-[18px]">
-                  Zen Spa is opgericht vanuit een diepe passie voor schoonheid en welzijn. Met meer dan 20 jaar ervaring in de schoonheidsbranche combineer ik vakmanschap met een persoonlijke aanpak — zodat jij je écht gezien en verzorgd voelt.
+                  Zen Spa is opgericht vanuit een diepe passie voor schoonheid en welzijn. Met meer dan 25 jaar ervaring in de schoonheidsbranche combineer ik vakmanschap met een persoonlijke aanpak — zodat jij je écht gezien en verzorgd voelt.
                 </p>
               </Reveal>
               <Reveal delay={140}>
                 <ul className="flex flex-col gap-4">
-                  {['Gecertificeerd schoonheidsspecialiste', 'Specialist permanente make-up', 'Erkend wellness-specialist'].map((b, i) => (
+                  {['Gecertificeerd schoonheidsspecialiste', 'Specialist permanente make-up', 'Erkend schoonheidsspecialist'].map((b, i) => (
                     <li key={i} className="flex items-center gap-4 text-[17px]">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent">
                         <Check className="h-3.5 w-3.5" aria-hidden />
@@ -204,7 +203,7 @@ export default function OverMijPage() {
                 { target: 2400, suffix: '+', label: 'Tevreden klanten' },
                 { target: 98,   suffix: '%', label: 'Klanttevredenheid' },
                 { target: 25,   suffix: '+', label: 'Behandelingen' },
-                { target: 20,   suffix: '+', label: 'Jaar ervaring' },
+                { target: 25,   suffix: '+', label: 'Jaar ervaring' },
               ] as const).map(({ target, suffix, label }, i) => (
                 <Reveal key={label} delay={i * 90}>
                   <div className="flex flex-col gap-3">
@@ -242,7 +241,7 @@ export default function OverMijPage() {
                   </div>
                   {/* Accent badge */}
                   <div className="absolute -bottom-5 right-4 flex h-[96px] w-[96px] flex-col items-center justify-center rounded-full bg-accent text-white shadow-xl md:-bottom-6 md:right-8 md:h-[116px] md:w-[116px]">
-                    <span className="font-heading text-[26px] font-black leading-none md:text-[30px]">20+</span>
+                    <span className="font-heading text-[26px] font-black leading-none md:text-[30px]">25+</span>
                     <span className="mt-1 text-[9px] font-semibold tracking-wider uppercase leading-tight text-center">jaar<br/>ervaring</span>
                   </div>
                 </div>
@@ -286,7 +285,7 @@ export default function OverMijPage() {
                     {[
                       'Gecertificeerd schoonheidsspecialiste',
                       'PMU-specialist',
-                      'Erkend wellness-specialist',
+                      'Erkend schoonheidsspecialist',
                       'Lid beroepsvereniging',
                     ].map((badge) => (
                       <span key={badge} className="inline-flex items-center gap-1.5 rounded-full border border-foreground/12 bg-background px-4 py-2 text-[13px] text-foreground/70">

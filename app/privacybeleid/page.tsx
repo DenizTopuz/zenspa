@@ -32,7 +32,7 @@ export default function PrivacybeleidPage() {
               Privacybeleid
             </h1>
             <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.85] text-white/68">
-              Hoe wij omgaan met jouw persoonsgegevens en welke rechten jij hebt.
+              Hoe ik omga met jouw persoonsgegevens en welke rechten jij hebt.
             </p>
           </div>
         </section>
@@ -47,26 +47,26 @@ export default function PrivacybeleidPage() {
 
               <p className="text-[14px] text-foreground/45">Laatst bijgewerkt: 18 september 2026</p>
 
-              <h2>1. Wie zijn wij?</h2>
+              <h2>1. Wie ben ik?</h2>
               <p>
-                Zen Spa is een schoonheidssalon gevestigd aan de Kretastraat 77, 1339 VT Almere. Wij zijn verantwoordelijk
+                Zen Spa is de schoonheidssalon van Çigdem, gevestigd aan de Kretastraat 77, 1339 VT Almere. Ik ben verantwoordelijk
                 voor de verwerking van persoonsgegevens zoals beschreven in dit privacybeleid.
               </p>
               <p>
-                Vragen? Neem contact op via <a href="mailto:info@zenspa.nl" className="text-accent underline underline-offset-2">info@zenspa.nl</a> of bel ons op <a href="tel:0653207729" className="text-accent underline underline-offset-2">06 53 20 77 29</a>.
+                Vragen? Neem contact op via <a href="mailto:info@zenspa.nl" className="text-accent underline underline-offset-2">info@zenspa.nl</a> of bel me op <a href="tel:0653207729" className="text-accent underline underline-offset-2">06 53 20 77 29</a>.
               </p>
 
-              <h2>2. Welke gegevens verzamelen wij?</h2>
-              <p>Wij verzamelen alleen gegevens die noodzakelijk zijn voor het leveren van onze diensten:</p>
+              <h2>2. Welke gegevens verzamel ik?</h2>
+              <p>Ik verzamel alleen gegevens die noodzakelijk zijn voor het leveren van mijn diensten:</p>
               <ul>
                 <li>Naam en contactgegevens (e-mailadres, telefoonnummer)</li>
                 <li>Afspraakgegevens (datum, tijd, gekozen behandeling)</li>
-                <li>Betalingsinformatie (verwerkt via derden — wij slaan geen betaalgegevens op)</li>
-                <li>Communicatie die je met ons deelt via e-mail of het contactformulier</li>
+                <li>Betalingsinformatie (verwerkt via derden — ik sla geen betaalgegevens op)</li>
+                <li>Communicatie die je met mij deelt via e-mail of het contactformulier</li>
               </ul>
 
-              <h2>3. Waarom verwerken wij jouw gegevens?</h2>
-              <p>Wij gebruiken jouw persoonsgegevens uitsluitend voor de volgende doeleinden:</p>
+              <h2>3. Waarom verwerk ik jouw gegevens?</h2>
+              <p>Ik gebruik jouw persoonsgegevens uitsluitend voor de volgende doeleinden:</p>
               <ul>
                 <li>Het plannen, bevestigen en beheren van afspraken</li>
                 <li>Het beantwoorden van vragen en het verlenen van klantenservice</li>
@@ -74,26 +74,26 @@ export default function PrivacybeleidPage() {
                 <li>Het voldoen aan wettelijke verplichtingen</li>
               </ul>
 
-              <h2>4. Hoe lang bewaren wij jouw gegevens?</h2>
+              <h2>4. Hoe lang bewaar ik jouw gegevens?</h2>
               <p>
-                Wij bewaren jouw persoonsgegevens niet langer dan noodzakelijk voor de doeleinden waarvoor ze zijn
+                Ik bewaar jouw persoonsgegevens niet langer dan noodzakelijk voor de doeleinden waarvoor ze zijn
                 verzameld. Afspraakgegevens worden maximaal twee jaar bewaard tenzij een langere bewaartermijn wettelijk
                 verplicht is. Je kunt altijd vragen om verwijdering van jouw gegevens.
               </p>
 
-              <h2>5. Delen wij gegevens met derden?</h2>
+              <h2>5. Deel ik gegevens met derden?</h2>
               <p>
-                Wij verkopen jouw gegevens nooit aan derden. Wij kunnen gebruik maken van verwerkers (zoals
-                onlineboekingssoftware of e-maildiensten) die namens ons handelen. Met deze partijen sluiten wij een
+                Ik verkoop jouw gegevens nooit aan derden. Ik kan gebruik maken van verwerkers (zoals
+                onlineboekingssoftware of e-maildiensten) die namens mij handelen. Met deze partijen sluit ik een
                 verwerkersovereenkomst om een gelijk niveau van beveiliging en vertrouwelijkheid te waarborgen.
               </p>
 
               <h2>6. Jouw rechten</h2>
               <p>Op grond van de Algemene Verordening Gegevensbescherming (AVG) heb jij de volgende rechten:</p>
               <ul>
-                <li><strong>Inzage</strong> — Je mag opvragen welke gegevens wij van jou verwerken.</li>
+                <li><strong>Inzage</strong> — Je mag opvragen welke gegevens ik van jou verwerk.</li>
                 <li><strong>Correctie</strong> — Je kunt onjuiste gegevens laten corrigeren.</li>
-                <li><strong>Verwijdering</strong> — Je kunt ons vragen jouw gegevens te verwijderen.</li>
+                <li><strong>Verwijdering</strong> — Je kunt mij vragen jouw gegevens te verwijderen.</li>
                 <li><strong>Beperking</strong> — Je kunt de verwerking (tijdelijk) laten beperken.</li>
                 <li><strong>Bezwaar</strong> — Je kunt bezwaar maken tegen de verwerking van jouw gegevens.</li>
                 <li><strong>Dataportabiliteit</strong> — Je kunt jouw gegevens in een leesbaar formaat ontvangen.</li>
@@ -101,32 +101,32 @@ export default function PrivacybeleidPage() {
               <p>
                 Om een van deze rechten uit te oefenen, stuur een e-mail naar{' '}
                 <a href="mailto:info@zenspa.nl" className="text-accent underline underline-offset-2">info@zenspa.nl</a>.
-                Wij reageren binnen 30 dagen.
+                Ik reageer binnen 30 dagen.
               </p>
 
               <h2>7. Beveiliging</h2>
               <p>
-                Wij nemen passende technische en organisatorische maatregelen om jouw persoonsgegevens te beschermen
+                Ik neem passende technische en organisatorische maatregelen om jouw persoonsgegevens te beschermen
                 tegen verlies, misbruik of ongeautoriseerde toegang.
               </p>
 
               <h2>8. Cookies</h2>
               <p>
-                Onze website maakt gebruik van functionele cookies die noodzakelijk zijn voor het correct functioneren
-                van de site. Wij plaatsen geen tracking- of advertentiecookies zonder jouw toestemming.
+                Mijn website maakt gebruik van functionele cookies die noodzakelijk zijn voor het correct functioneren
+                van de site. Ik plaats geen tracking- of advertentiecookies zonder jouw toestemming.
               </p>
 
               <h2>9. Klachten</h2>
               <p>
-                Heb je een klacht over de verwerking van jouw gegevens? Neem dan eerst contact met ons op. Je hebt ook
+                Heb je een klacht over de verwerking van jouw gegevens? Neem dan eerst contact met me op. Je hebt ook
                 het recht een klacht in te dienen bij de Autoriteit Persoonsgegevens via{' '}
                 <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2">autoriteitpersoonsgegevens.nl</a>.
               </p>
 
               <h2>10. Wijzigingen</h2>
               <p>
-                Wij behouden het recht dit privacybeleid aan te passen. Bij wezenlijke wijzigingen informeren wij je via
-                e-mail of een duidelijke melding op onze website.
+                Ik behoud het recht dit privacybeleid aan te passen. Bij wezenlijke wijzigingen informeer ik je via
+                e-mail of een duidelijke melding op mijn website.
               </p>
 
             </div>

@@ -9,7 +9,7 @@ import type { BookingRow, BookingStatus } from '@/lib/supabase/types'
 
 // ── Treatment colour palette (by slug → category) ────────────────────────────
 const GEZICHT_SLUGS = new Set([
-  'mini-zen-moment','basis-gezichtsbehandeling','classic-gezichtsbehandeling',
+  'basis-gezichtsbehandeling','classic-gezichtsbehandeling',
   'deluxe-gezichtsbehandeling','herenbehandeling','65-plus-behandeling',
   'tienerbehandeling','microneedling','galvanic-spa',
 ])

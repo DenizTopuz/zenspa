@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { getTreatmentBySlug, getTotalSlotMinutes } from '@/lib/behandelingen-data'
+import { SCHEDULE, BUSINESS_DAYS } from '@/lib/opening-hours'
 
 const TZ = 'Europe/Amsterdam'
-const BUSINESS_DAYS = new Set([1, 3, 5]) // Mon Wed Fri
-const OPEN_HOUR = 10
-const CLOSE_HOUR = 18
 const MIN_LEAD_MS = 2 * 60 * 60 * 1000
 const MAX_DAYS_AHEAD = 60
 
@@ -45,7 +43,6 @@ export async function GET(req: NextRequest) {
   }
 
   const totalMin = getTotalSlotMinutes(treatment)
-  const maxSlotsPerDay = Math.floor((CLOSE_HOUR - OPEN_HOUR) * 60 / totalMin)
   const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: TZ })
   const maxDateStr = new Date(Date.now() + MAX_DAYS_AHEAD * 86_400_000)
     .toLocaleDateString('en-CA', { timeZone: TZ })
@@ -85,20 +82,28 @@ export async function GET(req: NextRequest) {
   const availability: Record<string, string> = {}
 
   for (const dateStr of businessDays) {
-    const closeUTC = toUTC(dateStr, CLOSE_HOUR, 0)
+    const windows = SCHEDULE[amsterdamDow(dateStr)] ?? []
     let count = 0
+    let maxSlotsPerDay = 0
 
-    for (let m = OPEN_HOUR * 60; m < CLOSE_HOUR * 60; m += totalMin) {
-      const slotStart = toUTC(dateStr, Math.floor(m / 60), m % 60)
-      const slotEnd = new Date(slotStart.getTime() + totalMin * 60_000)
-      if (slotEnd > closeUTC) break
-      if (slotStart.getTime() < now + MIN_LEAD_MS) continue
-      const conflict = occupied.some(b => {
-        const s = new Date(b.start_time).getTime()
-        const e = new Date(b.end_time).getTime()
-        return slotStart.getTime() < e && slotEnd.getTime() > s
-      })
-      if (!conflict) count++
+    for (const win of windows) {
+      const openMin = win.openH * 60 + win.openM
+      const closeMin = win.closeH * 60 + win.closeM
+      const closeUTC = toUTC(dateStr, win.closeH, win.closeM)
+      maxSlotsPerDay += Math.floor((closeMin - openMin) / totalMin)
+
+      for (let m = openMin; m < closeMin; m += totalMin) {
+        const slotStart = toUTC(dateStr, Math.floor(m / 60), m % 60)
+        const slotEnd = new Date(slotStart.getTime() + totalMin * 60_000)
+        if (slotEnd > closeUTC) break
+        if (slotStart.getTime() < now + MIN_LEAD_MS) continue
+        const conflict = occupied.some(b => {
+          const s = new Date(b.start_time).getTime()
+          const e = new Date(b.end_time).getTime()
+          return slotStart.getTime() < e && slotEnd.getTime() > s
+        })
+        if (!conflict) count++
+      }
     }
 
     if (count === 0) continue

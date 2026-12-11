@@ -1,13 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { MapPin, Clock, Phone, Mail, ArrowRight } from 'lucide-react'
+import { MapPin, Clock, Phone, Mail } from 'lucide-react'
+import { OPENING_HOURS_SHORT } from '@/lib/opening-hours'
 import { ZenSpaLogo } from '@/components/logo'
 
 const contactBar = [
   { icon: MapPin, label: 'Adres',          value: 'Kretastraat 77, 1339 VT Almere', href: 'https://maps.google.com/?q=Kretastraat+77,+1339+VT+Almere', external: true },
-  { icon: Clock,  label: 'Openingstijden', value: 'Ma, Di, Vr · zie rooster',        href: '/contact' },
-  { icon: Phone,  label: 'Bel ons',        value: '06 53 20 77 29',                  href: 'tel:0653207729' },
+  { icon: Clock,  label: 'Openingstijden', value: OPENING_HOURS_SHORT,               href: '/contact' },
+  { icon: Phone,  label: 'Bel Çigdem',      value: '06 53 20 77 29',                  href: 'tel:0653207729' },
   { icon: Mail,   label: 'E-mail',         value: 'info@zenspa.nl',                  href: 'mailto:info@zenspa.nl' },
 ]
 
@@ -19,7 +20,7 @@ const navCols = [
       { label: 'Behandelingen', href: '/behandelingen' },
       { label: 'Parfums',       href: '/parfums' },
       { label: 'Cadeaubon',     href: '/cadeaubon' },
-      { label: 'Over ons',      href: '/over-mij' },
+      { label: 'Over Çigdem',   href: '/over-mij' },
       { label: 'Prijzen',       href: '/behandelingen' },
       { label: 'Reviews',       href: '/#stories' },
     ],
@@ -28,7 +29,7 @@ const navCols = [
     heading: 'Salon',
     links: [
       { label: "FAQ's",                href: '/#faq' },
-      { label: 'Cadeaubonnen',         href: '/contact' },
+      { label: 'Cadeaubonnen',         href: '/cadeaubon' },
       { label: 'Privacybeleid',        href: '/privacybeleid' },
       { label: 'Algemene voorwaarden', href: '/algemene-voorwaarden' },
     ],
@@ -36,10 +37,10 @@ const navCols = [
   {
     heading: 'Behandelingen',
     links: [
-      { label: 'Gezicht',            href: '/behandelingen' },
-      { label: 'Spa pedicure',       href: '/behandelingen' },
-      { label: 'Permanente Make-up', href: '/behandelingen' },
-      { label: 'Ontharen',           href: '/behandelingen' },
+      { label: 'Gezicht',            href: '/behandelingen#gezicht' },
+      { label: 'Spa pedicure',       href: '/behandelingen#lichaam' },
+      { label: 'Permanente Make-up', href: '/behandelingen#pmu' },
+      { label: 'Ontharen',           href: '/behandelingen#ontharen' },
     ],
   },
 ]
@@ -77,32 +78,12 @@ export function SiteFooter({ bg = 'bg-background', overlap = false }: { bg?: str
         {/* Main grid */}
         <div className="grid gap-14 py-16 md:grid-cols-[5fr_3fr_3fr_3fr] md:gap-10 lg:py-20">
 
-          {/* Newsletter */}
+          {/* Logo + korte tekst */}
           <div className="flex flex-col gap-6">
             <ZenSpaLogo className="h-14 w-auto self-start text-white" />
-            <p className="text-[15px] leading-[1.75] text-white/55">
-              Maandelijkse wellness tips en exclusieve aanbiedingen.<br />
-              Join 1.000+ tevreden klanten.
+            <p className="max-w-[360px] text-[15px] leading-[1.75] text-white/55">
+              Een rustig moment, met volle aandacht voor jouw huid. Bij Çigdem in Almere Buiten.
             </p>
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="flex max-w-[400px] items-center gap-2 rounded-full border border-white/15 bg-white/6 px-5 py-3.5"
-            >
-              <input
-                type="email"
-                name="email"
-                aria-label="Jouw e-mailadres"
-                placeholder="Jouw e-mailadres"
-                className="flex-1 bg-transparent text-[14px] text-white placeholder:text-white/30 focus:outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Aanmelden voor nieuwsbrief"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white/22"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </form>
           </div>
 
           {/* Nav columns */}
@@ -125,7 +106,7 @@ export function SiteFooter({ bg = 'bg-background', overlap = false }: { bg?: str
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 pb-24 text-[12px] text-white/55 sm:flex-row lg:pb-8">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 pb-10 text-[12px] text-white/55 sm:flex-row lg:pb-8">
           <p>© 2026 Zen Spa · KvK 57713464 · Alle rechten voorbehouden</p>
 
           {/* Social icons */}
