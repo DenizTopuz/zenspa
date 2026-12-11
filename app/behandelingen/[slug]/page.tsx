@@ -9,6 +9,7 @@ import { TreatmentHero } from '@/components/treatment-hero'
 import { ContactSection } from '@/components/contact-section'
 import { getTreatmentBySlug, getAllTreatments } from '@/lib/behandelingen-data'
 import { TREATMENT_CONTENT } from '@/lib/behandelingen-content'
+import { TrustPillars } from '@/components/trust-pillars'
 
 // ─── Static params ────────────────────────────────────────────────────────────
 export function generateStaticParams() {
@@ -75,7 +76,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
         {/* ── 1. Hero ───────────────────────────────────────────────── */}
         <TreatmentHero t={t} />
 
-        {/* ── 2. Reviews carousel ──────────────────────────────────── */}
+        {/* ── 2. Trust marquee (pull-up over hero) ─────────────────── */}
+        <TrustPillars />
+
+        {/* ── 3. Reviews carousel ──────────────────────────────────── */}
         <ReviewsCarousel />
 
         {/* ── 3. Behandeling info + afspraak ───────────────────────── */}
