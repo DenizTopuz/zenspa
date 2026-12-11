@@ -23,7 +23,7 @@ export function TreatmentHero({ t }: { t: Treatment }) {
 
   return (
     <section
-      className="relative flex min-h-[90vh] items-center overflow-hidden pb-56 md:pb-72"
+      className="relative flex min-h-[90vh] items-center overflow-hidden pb-36 md:pb-52"
       aria-label={t.name}
     >
       {/* Parallax image */}
@@ -48,7 +48,7 @@ export function TreatmentHero({ t }: { t: Treatment }) {
       <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/52 to-black/80" />
 
       {/* Content */}
-      <div className="relative z-10 w-full px-8 pt-32 text-center text-white md:px-0 md:pt-40">
+      <div className="relative z-10 w-full px-8 pt-24 text-center text-white md:px-0 md:pt-32">
 
         {/* Price */}
         <p className="mb-5 text-[28px] font-semibold tracking-[0.04em] text-white/75">
@@ -56,7 +56,7 @@ export function TreatmentHero({ t }: { t: Treatment }) {
         </p>
 
         {/* Title */}
-        <h1 className="font-heading text-[clamp(28px,8vw,52px)] leading-[1.04] tracking-tight md:text-[72px] lg:text-[88px]">
+        <h1 className="font-heading text-[clamp(28px,8vw,52px)] leading-[1.04] tracking-tight md:text-[64px] lg:text-[76px]">
           {t.name}
         </h1>
 
