@@ -5,6 +5,7 @@ import { ViewTransition } from "react"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SmoothScroll } from "@/components/smooth-scroll"
+import { MobileBottomNav } from "@/components/mobile-bottom-nav"
 import { cn } from "@/lib/utils"
 
 export const viewport: Viewport = {
@@ -84,6 +85,7 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <SmoothScroll />
+          <MobileBottomNav />
           <ViewTransition default="page-fade">{children}</ViewTransition>
         </ThemeProvider>
       </body>

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { ZenSpaLogo } from '@/components/logo'
-import { Phone, X, CalendarCheck, MessageCircle, Menu } from 'lucide-react'
+import { Phone, X, CalendarCheck, MessageCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const links = [
@@ -168,29 +168,21 @@ export function SiteNav() {
             <CalendarCheck className="h-5 w-5" aria-hidden />
           </Link>
 
-          {/* Mobile: menu — in de menubalk zelf */}
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            aria-haspopup="dialog"
-            aria-expanded={open}
-            aria-controls="mobiel-menu"
-            className={cn(
-              'flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 lg:hidden',
-              dark
-                ? 'text-foreground hover:bg-accent/10'
-                : 'text-white hover:bg-white/25'
-            )}
-          >
-            <Menu className="h-6 w-6" strokeWidth={1.7} aria-hidden />
-          </button>
         </div>
       </div>
 
     </header>
 
-    {/* Mobiel menu — waaiert als een cirkel uit vanuit de menuknop rechtsboven, grote letters. Buiten de header i.v.m. backdrop-blur. */}
+    {/* Overlay achter het menu */}
+    {open && (
+      <div
+        className="fixed inset-0 z-[69] bg-black/50 lg:hidden"
+        onClick={() => setOpen(false)}
+        aria-hidden
+      />
+    )}
+
+    {/* Mobiel menu — schuift vanuit rechts het scherm in */}
     <div
       id="mobiel-menu"
       role="dialog"
@@ -199,15 +191,13 @@ export function SiteNav() {
       aria-hidden={!open}
       inert={!open}
       className={cn(
-        'fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-primary text-primary-foreground lg:hidden',
-        'transition-[clip-path] duration-[850ms] ease-[cubic-bezier(0.65,0,0.2,1)] motion-reduce:transition-none'
+        'fixed inset-y-0 right-0 z-[70] flex w-full max-w-sm flex-col overflow-y-auto bg-primary text-primary-foreground shadow-2xl lg:hidden',
+        'transition-transform duration-[480ms] ease-[cubic-bezier(0.65,0,0.2,1)] motion-reduce:transition-none'
       )}
       style={{
         paddingTop: 'env(safe-area-inset-top, 0px)',
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-        // Cirkel die uitwaaiert vanuit de menuknop rechtsboven (en daar weer in verdwijnt)
-        clipPath: open ? 'circle(150% at calc(100% - 44px) 40px)' : 'circle(0px at calc(100% - 44px) 40px)',
-        WebkitClipPath: open ? 'circle(150% at calc(100% - 44px) 40px)' : 'circle(0px at calc(100% - 44px) 40px)',
+        transform: open ? 'translateX(0)' : 'translateX(100%)',
       }}
     >
       <div className="flex items-center px-5 py-4">
