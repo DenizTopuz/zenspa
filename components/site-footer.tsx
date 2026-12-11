@@ -81,7 +81,7 @@ export function SiteFooter({ bg = 'bg-background', overlap = false }: { bg?: str
           {/* Logo + korte tekst */}
           <div className="flex flex-col gap-6">
             <ZenSpaLogo className="h-14 w-auto self-start text-white" />
-            <p className="max-w-[360px] text-[15px] leading-[1.75] text-white/55">
+            <p className="text-[15px] leading-[1.75] text-white/55">
               Een rustig moment, met volle aandacht voor jouw huid. Bij Çigdem in Almere Buiten.
             </p>
           </div>

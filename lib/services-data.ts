@@ -37,7 +37,7 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         name: 'Classic Gezichtsbehandeling',
-        price: '€70',
+        price: '€75',
         duration: '80 min',
         results: 'Stralende huid na 1 sessie. De meest geliefde behandeling.',
         downtime: 'Geen downtime.',

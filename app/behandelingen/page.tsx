@@ -9,6 +9,7 @@ import { Reveal } from '@/components/reveal'
 import { BehandelingenHero } from '@/components/behandelingen-hero'
 import { BehandelingenPageTabs } from '@/components/behandelingen-page-tabs'
 import { DATA, type TabKey, type Treatment } from '@/lib/behandelingen-data'
+import { PmuFaqSection } from '@/components/pmu-faq-section'
 
 
 const CATS: Array<{ key: TabKey; title: string; mobileTitle?: string; desc: string }> = [
@@ -196,6 +197,11 @@ export default function BehandelingenPage() {
                   <p className="mt-10 text-[14px] italic text-muted-foreground">
                     * {tabData.footerNote}
                   </p>
+                )}
+
+                {/* PMU-specific FAQ + sessie-uitleg */}
+                {cat.key === 'pmu' && (
+                  <PmuFaqSection />
                 )}
               </div>
             </section>
