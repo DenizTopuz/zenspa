@@ -182,6 +182,39 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    slug: 'wimpers',
+    title: 'Wimpers & Wenkbrauwen',
+    tagline: 'Open blik zonder make-up',
+    description:
+      'Van een lashlift die je eigen wimpers omhoog tilt tot wimperextensions en wenkbrauwen epileren en verven. Voor een verzorgde, uitgestreken blik elke dag.',
+    image: '/svc-gezicht.jpg',
+    imgPos: '45% 35%',
+    popular: false,
+    treatments: [
+      {
+        name: 'Lashlift',
+        price: '€45',
+        duration: '90 min',
+        results: 'Gekrulde, geverfde wimpers tot 6 weken — geen mascara nodig.',
+        downtime: 'Geen downtime.',
+      },
+      {
+        name: 'Wimperextensions',
+        price: '€60',
+        duration: '90 min',
+        results: 'Volle, dramatische wimpers dag en nacht.',
+        downtime: 'Geen downtime.',
+      },
+      {
+        name: 'Wenkbrauwen epileren',
+        price: '€20',
+        duration: '15 min',
+        results: 'Verzorgde, symmetrische wenkbrauwen.',
+        downtime: 'Geen downtime.',
+      },
+    ],
+  },
+  {
     slug: 'ontharen',
     title: 'Ontharen',
     tagline: 'Snel, effectief en zijdezacht',
@@ -195,7 +228,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: '1 zone',
         price: '€5',
         duration: '10 min',
-        results: 'Directe ontharing van bovenlip, kin, kaaklijn of onderrug.',
+        results: 'Directe ontharing van bovenlip, kin of kaaklijn.',
         downtime: 'Lichte roodheid mogelijk. Verdwijnt binnen enkele uren.',
       },
       {

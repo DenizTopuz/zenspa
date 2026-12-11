@@ -78,10 +78,44 @@ export const TREATMENT_CONTENT: Record<string, { body: string }> = {
     body: 'Full Lips is de meest uitgebreide lip PMU-behandeling: kleur van rand tot rand voor een permanent mooie, gekleurde mond. Je kiest zelf de tint — van heel naturel tot iets meer sprekend — en ik adviseer je eerlijk op basis van jouw huidskleur en wensen. Het resultaat is een mond die er altijd fris en verzorgd uitziet.',
   },
 
+  /* ── Wimpers & Wenkbrauwen ───────────────────────────────────────────── */
+
+  'lashlift': {
+    body: 'Een lashlift tilt je eigen wimpers omhoog met een permanente krul en verft ze tegelijk donkerder. Het resultaat is een open, uitgerust blik — alsof je mascara op hebt, maar dan de hele dag watervast en fris. De behandeling duurt 90 minuten en het resultaat houdt gemiddeld zes weken aan. Perfect voor wie elke ochtend moeiteloos de deur uitwil.',
+  },
+
+  'wimperextensions': {
+    body: 'Wimperextensions worden haar voor haar aangebracht op je eigen wimpers voor een volle, dramatische blik. Je kiest zelf de dikte, lengte en krul die bij jou past — van heel naturel tot uitbundig. Ik werk nauwkeurig en zorgvuldig zodat de extensions comfortabel zitten en je eigen wimpers er niet onder lijden. Resultaat: perfecte wimpers dag en nacht.',
+  },
+
+  'opvullen-wimpers': {
+    body: 'Na drie tot vier weken beginnen wimperextensions wat uit te groeien en dunner te worden. Met een opvulsessie worden de nieuwe plekken bijgewerkt zodat je wimpers er weer vol en fris uitzien — sneller en voordeliger dan een volledig nieuwe set. Kom je geregeld terug, dan kun je je extensions onbeperkt lang houden.',
+  },
+
+  'wenkbrauwen-epileren': {
+    body: 'Mooie, symmetrische wenkbrauwen maken je gezicht direct verzorgder. Ik epileer de wenkbrauwen nauwkeurig op basis van jouw gezichtsvorm — precies genoeg om te definiëren, zonder te overdrijven. Indien gewenst werk ik ook met touwtje voor een extra gladde afwerking. Een kleine ingreep met een groot verschil.',
+  },
+
+  'wenkbrauwen-epileren-verven': {
+    body: 'Epileren én verven in één sessie voor perfect gevormde en donkere wenkbrauwen. Ideaal als je wenkbrauwen wat dun of licht zijn: de combinatie geeft ze meer volume en expressie zonder dat je er dagelijks make-up voor nodig hebt. Klaar in een kwartiertje, maar het effect is meteen zichtbaar.',
+  },
+
+  'wimpers-verven': {
+    body: 'Met het verven van je wimpers worden ze direct donkerder en opvallender — zonder mascara. Ideaal voor wie lichte wimpers heeft, dagelijks sport of simpelweg minder tijd wil besteden aan dagelijkse make-up. Het resultaat is natural maar gedefinieerd en houdt drie tot zes weken aan.',
+  },
+
+  'wimpers-wenkbrauwen-verven': {
+    body: 'Wimpers én wenkbrauwen tegelijk verven voor een compleet verzorgde blik zonder make-up. In twintig minuten zijn beide klaar en heb je een uitgerust, gedefinieerd gezicht dat voor zichzelf spreekt. Ideaal voor een vakantie, een drukke periode of gewoon als jij wil genieten zonder poespas.',
+  },
+
+  'wimpers-verven-bij-behandeling': {
+    body: 'Combineer je gezichtsbehandeling met het verven van je wimpers of wenkbrauwen voor een extra verzorgd resultaat. Deze toeslag voeg je eenvoudig toe aan je geboekte behandeling. Bespreek dit bij het inplannen of geef het aan bij aankomst.',
+  },
+
   /* ── Ontharen ────────────────────────────────────────────────────────── */
 
   'ontharen-1-zone': {
-    body: 'Snel en professioneel één zone ontharen. Je kunt kiezen uit bovenlip, kin, kaaklijn of onderrug. Met de juiste techniek wordt elk haartype zorgvuldig en effectief verwijderd voor een glad en verzorgd resultaat.',
+    body: 'Snel en professioneel één zone ontharen. Je kunt kiezen uit bovenlip, kin of kaaklijn. Met de juiste techniek wordt elk haartype zorgvuldig en effectief verwijderd voor een glad en verzorgd resultaat.',
   },
 
   'bovenlip-kin': {

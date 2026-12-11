@@ -31,6 +31,12 @@ const CATS: Array<{ key: TabKey; title: string; mobileTitle?: string; desc: stri
     desc: 'Subtiele, tijdloze pigmentatie door een gecertificeerd PMU-specialist met GGD-vergunning — wenkbrauwen, ogen en lippen.',
   },
   {
+    key: 'wimpers',
+    title: 'Wimpers & Wenkbrauwen',
+    mobileTitle: 'Wimpers',
+    desc: 'Van lashlift tot wimperextensions en wenkbrauwen epileren — voor een open, verzorgde blik zonder make-up.',
+  },
+  {
     key: 'ontharen',
     title: 'Ontharen',
     desc: 'Snel en professioneel ontharen met oog voor detail en comfort.',

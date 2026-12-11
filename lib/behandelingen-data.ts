@@ -33,7 +33,7 @@ export type TabData = {
   footerNote?: string
 }
 
-export type TabKey = 'gezicht' | 'lichaam' | 'pmu' | 'ontharen'
+export type TabKey = 'gezicht' | 'lichaam' | 'pmu' | 'ontharen' | 'wimpers'
 
 export const DATA: Record<TabKey, TabData> = {
   gezicht: {
@@ -83,10 +83,24 @@ export const DATA: Record<TabKey, TabData> = {
       }
     ]
   },
+  wimpers: {
+    groups: [{
+      items: [
+        { name: 'Lashlift',                                      slug: 'lashlift',                           duration: '90 min',  durationMinutes: 90,  prepMinutes: 10, bufferMinutes: 10, bookable: true,  price: '€45',       image: '/svc-gezicht.jpg', objectPosition: '45% 35%', category: 'Wimpers & Wenkbrauwen', description: 'Een permanente wimperkrul die je eigen wimpers omhoog tilt en verft. Tot zes weken grote, open ogen zonder mascara.', tag: 'Populair' },
+        { name: 'Wimperextensions',                              slug: 'wimperextensions',                   duration: '90 min',  durationMinutes: 90,  prepMinutes: 10, bufferMinutes: 10, bookable: true,  price: '€60',       image: '/svc-gezicht.jpg', objectPosition: '45% 35%', category: 'Wimpers & Wenkbrauwen', description: 'Individuele extensions haar voor haar aangebracht op je eigen wimpers voor een volle, dramatische blik.' },
+        { name: 'Opvullen wimpers',                              slug: 'opvullen-wimpers',                   duration: '60 min',  durationMinutes: 60,  prepMinutes: 5,  bufferMinutes: 10, bookable: true,  price: 'Vanaf €35', image: '/svc-gezicht.jpg', objectPosition: '45% 35%', category: 'Wimpers & Wenkbrauwen', description: 'Tussentijdse bijvulling van je wimperextensions om ze vol en fris te houden.' },
+        { name: 'Wenkbrauwen epileren',                          slug: 'wenkbrauwen-epileren',               duration: '15 min',  durationMinutes: 15,  prepMinutes: 5,  bufferMinutes: 5,  bookable: true,  price: '€20',       image: '/svc-gezicht.jpg', objectPosition: '45% 35%', category: 'Wimpers & Wenkbrauwen', description: 'Professioneel epileren van de wenkbrauwen voor een verzorgde, symmetrische boog. Indien gewenst ook met touwtje.' },
+        { name: 'Wenkbrauwen epileren en verven',                slug: 'wenkbrauwen-epileren-verven',        duration: '25 min',  durationMinutes: 25,  prepMinutes: 5,  bufferMinutes: 5,  bookable: true,  price: '€30',       image: '/svc-gezicht.jpg', objectPosition: '45% 35%', category: 'Wimpers & Wenkbrauwen', description: 'Epileren én verven gecombineerd voor perfect gevormde en donkere wenkbrauwen in één sessie.' },
+        { name: 'Wimpers verven',                                slug: 'wimpers-verven',                     duration: '15 min',  durationMinutes: 15,  prepMinutes: 5,  bufferMinutes: 5,  bookable: true,  price: '€15',       image: '/svc-gezicht.jpg', objectPosition: '45% 35%', category: 'Wimpers & Wenkbrauwen', description: 'Donkere, opvallende wimpers zonder mascara. Perfect voor wie moeiteloos de deur uitwil.' },
+        { name: 'Wimpers én wenkbrauwen verven',                 slug: 'wimpers-wenkbrauwen-verven',         duration: '20 min',  durationMinutes: 20,  prepMinutes: 5,  bufferMinutes: 5,  bookable: true,  price: '€25',       image: '/svc-gezicht.jpg', objectPosition: '45% 35%', category: 'Wimpers & Wenkbrauwen', description: 'Wimpers en wenkbrauwen tegelijk verven voor een compleet verzorgde, aangezette blik zonder make-up.' },
+        { name: 'Wimpers of wenkbrauwen verven (toeslag)',       slug: 'wimpers-verven-bij-behandeling',     duration: '10 min',  durationMinutes: 10,  prepMinutes: 0,  bufferMinutes: 0,  bookable: false, price: '€10',       image: '/svc-gezicht.jpg', objectPosition: '45% 35%', category: 'Wimpers & Wenkbrauwen', description: 'Voordelige toeslag bij een gezichtsbehandeling om je wimpers of wenkbrauwen extra in de verf te zetten.' },
+      ]
+    }]
+  },
   ontharen: {
     groups: [{
       items: [
-        { name: '1 zone',                     slug: 'ontharen-1-zone',        durationMinutes: 10, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€5',  image: '/oth-ontharen.jpg', objectPosition: '40% 35%', category: 'Ontharen', description: 'Bovenlip, kin, kaaklijn of onderrug.' },
+        { name: '1 zone',                     slug: 'ontharen-1-zone',        durationMinutes: 10, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€5',  image: '/oth-ontharen.jpg', objectPosition: '40% 35%', category: 'Ontharen', description: 'Bovenlip, kin of kaaklijn.' },
         { name: 'Bovenlip + kin',             slug: 'bovenlip-kin',           durationMinutes: 15, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€9',  image: '/oth-ontharen.jpg', objectPosition: '40% 35%', category: 'Ontharen', description: 'Twee zones gecombineerd in één efficiënte behandeling.' },
         { name: 'Bovenlip + kin + kaaklijn', slug: 'bovenlip-kin-kaaklijn', durationMinutes: 20, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€15', image: '/oth-ontharen.jpg', objectPosition: '40% 35%', category: 'Ontharen', description: 'Drie zones in één sessie voor volledige gezichtsontharing.' },
         { name: 'Extra zone (toeslag)',     slug: 'extra-zone',           durationMinutes: 10, prepMinutes: 0, bufferMinutes: 5, bookable: false, price: '+€5', image: '/oth-ontharen.jpg', objectPosition: '40% 35%', category: 'Ontharen', description: 'Voeg een extra zone toe aan je bestaande behandeling.' },
