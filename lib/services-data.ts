@@ -60,7 +60,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     slug: 'gezichtsmassage',
-    title: 'Ontspannende massage',
+    title: 'Ontspannende gezichtsmassage',
     tagline: 'Voor doorbloeding, collageen en rust',
     description:
       'Een 30 minuten durende gezichtsmassage die de doorbloeding stimuleert, collageenproductie activeert en diepe spanning in gezicht, kaak en slaapstreek wegneemt. Je vertrekt met een zichtbare gloed.',
