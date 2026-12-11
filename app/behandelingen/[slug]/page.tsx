@@ -79,9 +79,6 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
         {/* ── 2. Trust marquee (pull-up over hero) ─────────────────── */}
         <TrustPillars />
 
-        {/* ── 3. Reviews carousel ──────────────────────────────────── */}
-        <ReviewsCarousel />
-
         {/* ── 3. Behandeling info + afspraak ───────────────────────── */}
         <section className="bg-background py-20 md:py-28 lg:py-36">
           <div className="mx-auto max-w-3xl px-5 md:px-6">
@@ -127,7 +124,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
           </div>
         </section>
 
-        {/* ── 4. Contact ────────────────────────────────────────────── */}
+        {/* ── 4. Reviews carousel ──────────────────────────────────── */}
+        <ReviewsCarousel />
+
+        {/* ── 5. Contact ────────────────────────────────────────────── */}
         <ContactSection />
 
       </main>
