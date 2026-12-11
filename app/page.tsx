@@ -58,7 +58,7 @@ const faqSchema = {
 
 function Hero() {
   return (
-    <section className="relative flex min-h-svh flex-col items-center justify-start overflow-hidden pt-[20vh] md:justify-center md:pt-0" aria-label="Introductie">
+    <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden pt-20 md:pt-0" aria-label="Introductie">
       {/* Background image — parallax */}
       <ParallaxHeroImage />
       {/* Depth overlay */}
@@ -84,25 +84,25 @@ function Hero() {
         </h1>
 
         <p
-          className="hero-animate max-w-[540px] text-[17px] leading-[1.85] text-white/68"
+          className="hero-animate max-w-[540px] text-[15px] leading-[1.7] text-white/68 sm:text-[17px] sm:leading-[1.85]"
           style={{ animationDelay: "210ms" }}
         >
           Even helemaal voor jezelf. Professionele huidverzorging, permanente make-up en pedicure — door een specialist die écht naar je luistert.
         </p>
 
         <div
-          className="hero-animate flex flex-col items-center gap-3 sm:flex-row"
+          className="hero-animate flex flex-col items-center gap-2.5 sm:flex-row sm:gap-3"
           style={{ animationDelay: "310ms" }}
         >
           <Link
             href="/boeken"
-            className="rounded-full bg-accent px-11 py-5 text-[17px] font-medium text-white transition-all duration-300 hover:bg-accent/88 hover:shadow-lg hover:shadow-accent/30"
+            className="rounded-full bg-accent px-8 py-4 text-[16px] font-medium text-white transition-all duration-300 hover:bg-accent/88 hover:shadow-lg hover:shadow-accent/30 sm:px-11 sm:py-5 sm:text-[17px]"
           >
             Afspraak maken
           </Link>
           <a
             href="#services"
-            className="flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-11 py-5 text-[17px] font-medium text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20"
+            className="flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-8 py-4 text-[16px] font-medium text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20 sm:px-11 sm:py-5 sm:text-[17px]"
           >
             Ontdek behandelingen <ArrowRight className="h-4 w-4" aria-hidden />
           </a>
