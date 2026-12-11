@@ -206,7 +206,7 @@ export function SiteNav() {
         </Link>
       </div>
 
-      <nav aria-label="Mobiel menu" className="flex flex-1 flex-col justify-end gap-1 px-7 pb-10 pt-6">
+      <nav aria-label="Mobiel menu" className="flex flex-1 flex-col justify-end gap-0 px-6 pb-6 pt-4">
         {links.map((l, i) => (
           <Link
             key={l.label}
@@ -214,11 +214,11 @@ export function SiteNav() {
             onClick={() => setOpen(false)}
             aria-current={isActive(l.href) ? 'page' : undefined}
             className={cn(
-              'font-heading block py-2.5 text-[44px] leading-[1.1] tracking-tight transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+              'font-heading block py-1.5 text-[clamp(28px,8vw,38px)] leading-[1.15] tracking-tight transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
               open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
               isActive(l.href) ? 'italic text-[#E6CF95]' : 'text-primary-foreground'
             )}
-            style={{ transitionDelay: open ? `${200 + i * 70}ms` : '0ms' }}
+            style={{ transitionDelay: open ? `${200 + i * 60}ms` : '0ms' }}
           >
             {l.label}
           </Link>
@@ -227,30 +227,30 @@ export function SiteNav() {
 
       <div
         className={cn(
-          'flex flex-col gap-5 px-7 pb-8 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none',
+          'flex flex-col gap-3 px-6 pb-6 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none',
           open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
         )}
-        style={{ transitionDelay: open ? '650ms' : '0ms' }}
+        style={{ transitionDelay: open ? '550ms' : '0ms' }}
       >
         <Link
           href="/boeken"
           onClick={() => setOpen(false)}
-          className="flex items-center justify-center gap-2 rounded-full bg-[#E6CF95] px-6 py-3.5 text-[16px] font-semibold text-[#21231B]"
+          className="flex items-center justify-center gap-2 rounded-full bg-[#E6CF95] px-6 py-3 text-[15px] font-semibold text-[#21231B]"
         >
-          <CalendarCheck className="h-5 w-5" aria-hidden />
+          <CalendarCheck className="h-4 w-4" aria-hidden />
           Afspraak maken
         </Link>
-        <div className="flex items-center justify-center gap-6 text-[15px] text-primary-foreground/85">
-          <a href="tel:0653207729" className="flex items-center gap-2 py-2"><Phone className="h-4 w-4" aria-hidden />Bel Çigdem</a>
-          <a href="https://wa.me/31653207729" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2"><MessageCircle className="h-4 w-4" aria-hidden />WhatsApp</a>
+        <div className="flex items-center justify-center gap-6 text-[14px] text-primary-foreground/80">
+          <a href="tel:0653207729" className="flex items-center gap-1.5 py-1.5"><Phone className="h-3.5 w-3.5" aria-hidden />Bel Çigdem</a>
+          <a href="https://wa.me/31653207729" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 py-1.5"><MessageCircle className="h-3.5 w-3.5" aria-hidden />WhatsApp</a>
         </div>
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Sluit menu"
-          className="mx-auto mt-10 flex h-14 w-14 items-center justify-center rounded-full border border-primary-foreground/30 text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+          className="mx-auto mt-4 flex h-12 w-12 items-center justify-center rounded-full border border-primary-foreground/30 text-primary-foreground transition-colors hover:bg-primary-foreground/10"
         >
-          <X className="h-6 w-6" strokeWidth={1.4} aria-hidden />
+          <X className="h-5 w-5" strokeWidth={1.4} aria-hidden />
         </button>
       </div>
     </div>
