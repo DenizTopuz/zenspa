@@ -23,7 +23,7 @@ export function TreatmentHero({ t }: { t: Treatment }) {
 
   return (
     <section
-      className="relative flex min-h-[72vh] items-center overflow-hidden pb-40 md:pb-52"
+      className="relative flex min-h-[90vh] items-center overflow-hidden pb-56 md:pb-72"
       aria-label={t.name}
     >
       {/* Parallax image */}
@@ -48,10 +48,10 @@ export function TreatmentHero({ t }: { t: Treatment }) {
       <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/52 to-black/80" />
 
       {/* Content */}
-      <div className="relative z-10 w-full px-8 pt-24 text-center text-white md:px-0 md:pt-32">
+      <div className="relative z-10 w-full px-8 pt-32 text-center text-white md:px-0 md:pt-40">
 
         {/* Price */}
-        <p className="mb-3 text-[28px] font-semibold tracking-[0.04em] text-white/75">
+        <p className="mb-5 text-[28px] font-semibold tracking-[0.04em] text-white/75">
           {t.price}
         </p>
 
@@ -61,12 +61,12 @@ export function TreatmentHero({ t }: { t: Treatment }) {
         </h1>
 
         {/* Description */}
-        <p className="mx-auto mt-3 max-w-[520px] text-[17px] leading-[1.75] text-white/68">
+        <p className="mx-auto mt-6 max-w-[520px] text-[17px] leading-[1.75] text-white/68">
           {t.description}
         </p>
 
         {/* CTA */}
-        <div className="mt-5">
+        <div className="mt-10">
           <a
             href={`/boeken?behandeling=${t.slug}`}
             className="inline-flex items-center rounded-full bg-white px-10 py-4.5 text-[16px] font-semibold text-stone-900 transition-all duration-300 hover:bg-white/90"
@@ -76,7 +76,7 @@ export function TreatmentHero({ t }: { t: Treatment }) {
         </div>
 
         {/* Social proof */}
-        <div className="mt-5 flex flex-col items-center justify-center gap-2 text-white/55 sm:flex-row sm:gap-3">
+        <div className="mt-8 flex flex-col items-center justify-center gap-2 text-white/55 sm:flex-row sm:gap-3">
           <div className="flex items-center gap-0.5">
             {[1,2,3,4,5].map(i => (
               <Star key={i} className="h-4 w-4 fill-white/80 text-white/80" aria-hidden />
