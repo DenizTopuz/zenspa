@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus, Minus } from 'lucide-react'
+import { Plus, Minus, Droplets, Sparkles } from 'lucide-react'
 import { pmuFaqs } from '@/lib/faq-data'
 
 function AccordionItem({
@@ -44,13 +44,51 @@ export function PmuFaqSection() {
 
   return (
     <div className="mt-16 md:mt-24 lg:mt-32">
-      {/* Sessie-uitleg banner */}
-      <div className="mb-10 rounded-3xl bg-accent/8 px-7 py-8 md:px-10 md:py-10">
-        <h3 className="font-heading text-[26px] leading-tight tracking-tight md:text-[32px]">
-          Hoe werkt PMU in de praktijk?
-        </h3>
-        <p className="mt-4 max-w-[680px] text-[16px] leading-[1.85] text-muted-foreground md:text-[17px]">
-          PMU is een precisiebehandeling waarbij kleur stap voor stap wordt opgebouwd. Of je na één sessie klaar bent, hangt volledig af van jouw huidtype. Bij een <strong className="font-semibold text-foreground">vettere huid</strong> hecht de pigment minder snel — dan is een opfrisbeurt na 6 tot 8 weken bijna altijd nodig. Bij een <strong className="font-semibold text-foreground">drogere huid</strong> absorbeert de huid de kleur beter, en is het resultaat na één behandeling vaak al prachtig. Çigdem beoordeelt dit altijd eerlijk met je na de eerste sessie. In de meeste gevallen zijn maximaal 2 tot 3 sessies voldoende — nooit meer.
+      {/* Sessie-uitleg */}
+      <div className="mb-10 overflow-hidden rounded-3xl bg-accent/8">
+        <div className="px-7 pb-6 pt-8 md:px-10 md:pb-7 md:pt-10">
+          <h3 className="font-heading text-[26px] leading-tight tracking-tight md:text-[32px]">
+            Hoe werkt PMU in de praktijk?
+          </h3>
+          <p className="mt-3 max-w-[560px] text-[15px] leading-[1.8] text-muted-foreground md:text-[16px]">
+            PMU bouwt kleur stap voor stap op. Hoeveel sessies je nodig hebt, hangt volledig af van jouw huidtype.
+          </p>
+        </div>
+
+        {/* Huidtype kaarten */}
+        <div className="mx-7 mb-7 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mx-10 md:mb-10 md:gap-4">
+          <div className="rounded-2xl bg-background/70 px-6 py-6 md:px-7 md:py-7">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-accent">
+                <Droplets className="h-3.5 w-3.5" aria-hidden />
+              </span>
+              <p className="text-[11px] font-semibold tracking-[0.18em] text-accent uppercase">Vettere huid</p>
+            </div>
+            <p className="font-heading text-[19px] font-semibold leading-snug tracking-tight">
+              Opfrisbeurt nodig
+            </p>
+            <p className="mt-2 text-[14px] leading-[1.75] text-muted-foreground">
+              Pigment hecht minder snel. Een bijwerksessie na 6 tot 8 weken is bijna altijd nodig.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-background/70 px-6 py-6 md:px-7 md:py-7">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-accent">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden />
+              </span>
+              <p className="text-[11px] font-semibold tracking-[0.18em] text-accent uppercase">Drogere huid</p>
+            </div>
+            <p className="font-heading text-[19px] font-semibold leading-snug tracking-tight">
+              Resultaat na 1 sessie
+            </p>
+            <p className="mt-2 text-[14px] leading-[1.75] text-muted-foreground">
+              Huid absorbeert kleur beter. Het resultaat is na één behandeling vaak al prachtig.
+            </p>
+          </div>
+        </div>
+
+        <p className="border-t border-foreground/8 px-7 py-4 text-[13px] leading-[1.7] text-muted-foreground/70 md:px-10">
+          Çigdem beoordeelt dit eerlijk na de eerste sessie. In de meeste gevallen zijn maximaal 2 tot 3 sessies voldoende — nooit meer.
         </p>
       </div>
 

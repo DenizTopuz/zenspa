@@ -35,7 +35,7 @@ export function BehandelingenHero({
 
   return (
     <section
-      className="relative flex min-h-[58vh] items-center overflow-hidden"
+      className="relative flex min-h-[72vh] items-center overflow-hidden md:min-h-[82vh]"
       aria-label={label}
     >
       {/* Parallax image */}
@@ -57,7 +57,7 @@ export function BehandelingenHero({
 
       <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/38 to-black/78" />
 
-      <div className="relative z-10 w-full px-5 pb-16 pt-32 text-center text-white md:px-6 md:pb-20 md:pt-36">
+      <div className="relative z-10 w-full px-5 pb-24 pt-36 text-center text-white md:px-6 md:pb-32 md:pt-48">
         <span className="mb-3 block text-[13px] font-semibold tracking-[0.20em] text-white/55 uppercase">
           {eyebrow}
         </span>

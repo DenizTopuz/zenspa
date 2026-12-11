@@ -59,6 +59,44 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
+    slug: 'microneedling',
+    title: 'Microneedling',
+    tagline: 'Collageen stimuleren van binnenuit',
+    description:
+      'Een geavanceerde huidbehandeling waarbij fijne naaldjes de huid stimuleren om collageen en elastine aan te maken — voor een gladder, strakker en egaler huidoppervlak.',
+    image: '/gz-microneedling.jpg',
+    imgPos: '50% 40%',
+    popular: false,
+    treatments: [
+      {
+        name: 'Microneedling',
+        price: '€95',
+        duration: '60 min',
+        results: 'Verbeterde huidtextuur en verfijnde poriën. Optimaal na 3 sessies.',
+        downtime: 'Lichte roodheid 24–48 uur na behandeling.',
+      },
+    ],
+  },
+  {
+    slug: 'galvanic',
+    title: 'Galvanic Spa',
+    tagline: 'Dieptewerking voor een directe gloed',
+    description:
+      'Galvanic technologie dringt dieper door dan gewone huidverzorging. Voor een hydraterende boost en een directe stralende gloed — zonder peeling.',
+    image: '/gz-galvanic.jpg',
+    imgPos: '50% 35%',
+    popular: false,
+    treatments: [
+      {
+        name: 'Galvanic Spa',
+        price: '€45',
+        duration: '30 min',
+        results: 'Directe hydraterende boost en stralende huid na 1 sessie.',
+        downtime: 'Geen downtime.',
+      },
+    ],
+  },
+  {
     slug: 'lichaam',
     title: 'Spa pedicure',
     tagline: 'Verzorgde voeten, van scrub tot nagels',
