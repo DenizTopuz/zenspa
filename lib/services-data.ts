@@ -64,8 +64,8 @@ export const serviceCategories: ServiceCategory[] = [
     tagline: 'Voor doorbloeding, collageen en rust',
     description:
       'Een 30 minuten durende gezichtsmassage die de doorbloeding stimuleert, collageenproductie activeert en diepe spanning in gezicht, kaak en slaapstreek wegneemt. Je vertrekt met een zichtbare gloed.',
-    image: '/svc-massage.jpg',
-    imgPos: '28% 50%',
+    image: '/gz-classic.jpg',
+    imgPos: '65% 35%',
     popular: false,
     treatments: [
       {

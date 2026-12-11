@@ -237,11 +237,11 @@ function About() {
             <div className="relative">
               <div className="relative aspect-square overflow-hidden rounded-[48px]">
                 <Image
-                  src="/lichaam.jpg"
-                  alt="Zen Spa — luxe schoonheidsbehandeling in een serene omgeving"
+                  src="/cigdem.jpg"
+                  alt="Çigdem — schoonheidsspecialiste bij Zen Spa Almere"
                   fill
                   className="object-cover"
-                  style={{ objectPosition: '30% 40%' }}
+                  style={{ objectPosition: '50% 20%' }}
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>
