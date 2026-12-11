@@ -183,7 +183,7 @@ function About() {
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-10 xl:gap-14">
 
           {/* Text column */}
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-8 lg:order-last">
             <Reveal>
               <span className="text-[14px] font-semibold tracking-[0.18em] text-accent uppercase">Mijn filosofie</span>
             </Reveal>
