@@ -6,7 +6,7 @@ import { OPENING_HOURS_SHORT } from '@/lib/opening-hours'
 import { ZenSpaLogo } from '@/components/logo'
 
 const contactBar = [
-  { icon: MapPin, label: 'Adres',          value: 'Kretastraat 77, 1339 VT Almere', href: 'https://maps.google.com/?q=Kretastraat+77,+1339+VT+Almere', external: true },
+  { icon: MapPin, label: 'Adres',          value: 'Kretastraat 77, 1339 VT Almere (ingang tuinzijde)', href: 'https://maps.google.com/?q=Kretastraat+77,+1339+VT+Almere', external: true },
   { icon: Clock,  label: 'Openingstijden', value: OPENING_HOURS_SHORT,               href: '/contact' },
   { icon: Phone,  label: 'Bel Çigdem',      value: '06 53 20 77 29',                  href: 'tel:0653207729' },
   { icon: Mail,   label: 'E-mail',         value: 'info@zenspa.nl',                  href: 'mailto:info@zenspa.nl' },

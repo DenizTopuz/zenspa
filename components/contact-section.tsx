@@ -48,7 +48,7 @@ export function ContactSection({ className }: { className?: string }) {
                   <MapPin className="h-4 w-4 shrink-0 text-white/50" aria-hidden />
                   <p className="text-[11px] font-semibold tracking-[0.14em] text-white/50 uppercase">Adres</p>
                 </div>
-                <p className="text-[14px] leading-[1.5] text-white/80">Kretastraat 77<br />1339 VT Almere</p>
+                <p className="text-[14px] leading-[1.5] text-white/80">Kretastraat 77<br />1339 VT Almere<br /><span className="text-[12px] text-white/50">Ingang tuinzijde</span></p>
               </div>
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-2">

@@ -103,7 +103,7 @@ export function CtaBand() {
         </p>
         <div className="flex flex-col items-center gap-4 text-[13px] text-white/65 sm:flex-row sm:gap-6">
           <span className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5" aria-hidden /> Kretastraat 77, Almere
+            <MapPin className="h-3.5 w-3.5" aria-hidden /> Kretastraat 77, Almere · ingang tuinzijde
           </span>
           <span className="hidden h-3 w-px bg-white/20 sm:block" aria-hidden />
           <span className="flex items-center gap-2">
