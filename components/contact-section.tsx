@@ -6,6 +6,28 @@ import { Phone, MapPin, Clock } from 'lucide-react'
 
 export function ContactSection({ className }: { className?: string }) {
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const data = Object.fromEntries(new FormData(e.currentTarget))
+    setSending(true)
+    setError(null)
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+      if (res.ok) setSubmitted(true)
+      else setError((await res.json()).error ?? 'Er is iets misgegaan. Probeer het opnieuw.')
+    } catch {
+      setError('Geen verbinding. Controleer je internet en probeer opnieuw.')
+    } finally {
+      setSending(false)
+    }
+  }
 
   const inputCls =
     'w-full rounded-2xl border border-foreground/12 bg-secondary/30 px-5 py-4 text-[16px] text-foreground placeholder:text-foreground/38 transition-colors duration-200 focus:border-accent/50 focus:bg-background focus:outline-none'
@@ -85,7 +107,7 @@ export function ContactSection({ className }: { className?: string }) {
             </div>
           ) : (
             <form
-              onSubmit={(e) => { e.preventDefault(); setSubmitted(true) }}
+              onSubmit={handleSubmit}
               className="mt-10 flex flex-col gap-4"
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -106,11 +128,15 @@ export function ContactSection({ className }: { className?: string }) {
                 rows={5}
                 className={`${inputCls} resize-none`}
               />
+              {/* Valkuil voor spambots: mensen zien dit veld niet */}
+              <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+              {error && <p role="alert" className="text-[14px] font-medium text-red-600">{error}</p>}
               <button
                 type="submit"
-                className="mt-2 w-full rounded-full bg-foreground py-5 text-[16px] font-semibold text-white transition-all duration-300 hover:bg-foreground/85"
+                disabled={sending}
+                className="disabled:opacity-50 mt-2 w-full rounded-full bg-foreground py-5 text-[16px] font-semibold text-white transition-all duration-300 hover:bg-foreground/85"
               >
-                Bericht versturen
+                {sending ? 'Versturen…' : 'Bericht versturen'}
               </button>
             </form>
           )}
