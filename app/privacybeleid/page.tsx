@@ -45,7 +45,7 @@ export default function PrivacybeleidPage() {
               [&_h3]:font-heading [&_h3]:text-[20px] [&_h3]:font-semibold [&_h3]:text-foreground [&_h3]:mt-8 [&_h3]:mb-3
               [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:pl-0 [&_ul]:list-none [&_li]:mb-1.5">
 
-              <p className="text-[14px] text-foreground/45">Laatst bijgewerkt: 18 september 2026</p>
+              <p className="text-[14px] text-foreground/45">Laatst bijgewerkt: 18 december 2026</p>
 
               <h2>1. Wie ben ik?</h2>
               <p>
@@ -62,7 +62,9 @@ export default function PrivacybeleidPage() {
                 <li>Naam en contactgegevens (e-mailadres, telefoonnummer)</li>
                 <li>Afspraakgegevens (datum, tijd, gekozen behandeling)</li>
                 <li>Betalingsinformatie (verwerkt via derden — ik sla geen betaalgegevens op)</li>
-                <li>Communicatie die je met mij deelt via e-mail of het contactformulier</li>
+                <li>Communicatie die je met mij deelt via e-mail, het contactformulier of een afspraakaanvraag</li>
+                <li>Berichten via de feedbackknop, met de pagina waarop je was; een e-mailadres is daarbij niet verplicht</li>
+                <li>Je IP-adres, tijdelijk, om misbruik van de formulieren tegen te gaan</li>
               </ul>
 
               <h2>3. Waarom verwerk ik jouw gegevens?</h2>
@@ -86,6 +88,17 @@ export default function PrivacybeleidPage() {
                 Ik verkoop jouw gegevens nooit aan derden. Ik kan gebruik maken van verwerkers (zoals
                 onlineboekingssoftware of e-maildiensten) die namens mij handelen. Met deze partijen sluit ik een
                 verwerkersovereenkomst om een gelijk niveau van beveiliging en vertrouwelijkheid te waarborgen.
+              </p>
+              <p>Deze partijen verwerken gegevens voor de website:</p>
+              <ul>
+                <li>Vercel: hosting van de website</li>
+                <li>Resend: verzenden van de berichten uit de formulieren</li>
+                <li>Supabase: database van het boekingssysteem</li>
+                <li>Mijn e-mailaanbieders, waaronder Microsoft (Outlook), waar de berichten binnenkomen</li>
+              </ul>
+              <p>
+                Een aantal van deze partijen is in de Verenigde Staten gevestigd, waardoor gegevens buiten de Europese
+                Unie verwerkt kunnen worden.
               </p>
 
               <h2>6. Jouw rechten</h2>
@@ -114,6 +127,14 @@ export default function PrivacybeleidPage() {
               <p>
                 Mijn website maakt gebruik van functionele cookies die noodzakelijk zijn voor het correct functioneren
                 van de site. Ik plaats geen tracking- of advertentiecookies zonder jouw toestemming.
+              </p>
+              <p>
+                De kaart van Google Maps op de contactpagina laadt pas als je op &ldquo;Kaart tonen&rdquo; klikt. Google
+                ontvangt dan onder meer je IP-adres en kan cookies plaatsen. Daarvoor geldt het{' '}
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+                  privacybeleid van Google
+                </a>
+                .
               </p>
 
               <h2>9. Klachten</h2>

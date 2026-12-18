@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { Phone, MapPin, Clock, Mail } from 'lucide-react'
+import { ClickMap } from '@/components/click-map'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
 import { ContactSection } from '@/components/contact-section'
@@ -113,19 +114,8 @@ export default function ContactPage() {
         {/* ── FAQ ───────────────────────────────────────────────────── */}
         <FaqSection />
 
-        {/* ── Map ───────────────────────────────────────────────────── */}
-        <section className="bg-background" style={{ height: '520px' }}>
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2441.7!2d5.2!3d52.37!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c609b1d1b4a6c9%3A0x0!2sKretastraat+77%2C+1339+VT+Almere!5e0!3m2!1snl!2snl!4v1!5m2!1snl!2snl&q=Kretastraat+77,+1339+VT+Almere,+Netherlands"
-            width="100%"
-            height="100%"
-            style={{ border: 0, display: 'block' }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Locatie Zen Spa Almere"
-          />
-        </section>
+        {/* ── Map (laadt pas na klik) ───────────────────────────── */}
+        <ClickMap />
 
         {/* ── Instagram feed ────────────────────────────────────────── */}
         {TOON_INSTAGRAM && (
