@@ -220,8 +220,8 @@ export const serviceCategories: ServiceCategory[] = [
     tagline: 'Snel, effectief en zijdezacht',
     description:
       'Professionele ontharing van gezichtszones — snel, hygiënisch en zonder gedoe. Ideaal als aanvulling op een gezichtsbehandeling of als losse sessie.',
-    image: '/oth-ontharen.jpg',
-    imgPos: '40% 35%',
+    image: '/ontharen-1-zone.jpg',
+    imgPos: '65% 54%',
     popular: false,
     treatments: [
       {
