@@ -100,10 +100,10 @@ export const DATA: Record<TabKey, TabData> = {
   ontharen: {
     groups: [{
       items: [
-        { name: '1 zone',                     slug: 'ontharen-1-zone',        durationMinutes: 10, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€5',  image: '/oth-ontharen.jpg', objectPosition: '40% 35%', category: 'Ontharen', description: 'Bovenlip, kin of kaaklijn.' },
-        { name: 'Bovenlip + kin',             slug: 'bovenlip-kin',           durationMinutes: 15, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€9',  image: '/oth-ontharen.jpg', objectPosition: '40% 35%', category: 'Ontharen', description: 'Twee zones gecombineerd in één efficiënte behandeling.' },
-        { name: 'Bovenlip + kin + kaaklijn', slug: 'bovenlip-kin-kaaklijn', durationMinutes: 20, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€15', image: '/oth-ontharen.jpg', objectPosition: '40% 35%', category: 'Ontharen', description: 'Drie zones in één sessie voor volledige gezichtsontharing.' },
-        { name: 'Extra zone (toeslag)',     slug: 'extra-zone',           durationMinutes: 10, prepMinutes: 0, bufferMinutes: 5, bookable: false, price: '+€5', image: '/oth-ontharen.jpg', objectPosition: '40% 35%', category: 'Ontharen', description: 'Voeg een extra zone toe aan je bestaande behandeling.' },
+        { name: '1 zone',                     slug: 'ontharen-1-zone',        durationMinutes: 10, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€5',  image: '/ontharen-1-zone.jpg',       objectPosition: '65% 54%', category: 'Ontharen', description: 'Bovenlip, kin of kaaklijn.' },
+        { name: 'Bovenlip + kin',             slug: 'bovenlip-kin',           durationMinutes: 15, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€9',  image: '/bovenlip-kin.jpg',          objectPosition: '63% 50%', category: 'Ontharen', description: 'Twee zones gecombineerd in één efficiënte behandeling.' },
+        { name: 'Bovenlip + kin + kaaklijn', slug: 'bovenlip-kin-kaaklijn', durationMinutes: 20, prepMinutes: 5, bufferMinutes: 5, bookable: true,  price: '€15', image: '/bovenlip-kin-kaaklijn.jpg', objectPosition: '51% 47%', category: 'Ontharen', description: 'Drie zones in één sessie voor volledige gezichtsontharing.' },
+        { name: 'Extra zone (toeslag)',     slug: 'extra-zone',           durationMinutes: 10, prepMinutes: 0, bufferMinutes: 5, bookable: false, price: '+€5', image: '/extra-zone.jpg',            objectPosition: '50% 50%', category: 'Ontharen', description: 'Voeg een extra zone toe aan je bestaande behandeling.' },
       ]
     }]
   },
