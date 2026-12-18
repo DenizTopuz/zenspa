@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
-import { Star } from 'lucide-react'
+import { ArrowLeft, Star } from 'lucide-react'
+import { getOverviewHref } from '@/lib/behandelingen-data'
 import type { Treatment } from '@/lib/behandelingen-data'
 
 export function TreatmentHero({ t }: { t: Treatment }) {
@@ -49,6 +50,13 @@ export function TreatmentHero({ t }: { t: Treatment }) {
 
       {/* Content */}
       <div className="relative z-10 w-full px-8 pt-36 text-center text-white md:px-0 md:pt-48">
+
+        <a
+          href={getOverviewHref(t.slug)}
+          className="mb-6 inline-flex items-center gap-2 py-2 text-[14px] font-medium text-white/80 transition-colors hover:text-white"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden /> Alle behandelingen
+        </a>
 
         {/* Price */}
         <p className="mb-5 text-[28px] font-semibold tracking-[0.04em] text-white/75">

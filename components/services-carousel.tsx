@@ -5,6 +5,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react'
 import type { ServiceCategory } from '@/lib/services-data'
+import { getAllTreatments } from '@/lib/behandelingen-data'
 
 const GAP     = 20
 const AUTO_MS = 3000
@@ -57,13 +58,23 @@ function treatmentNames(cat: ServiceCategory) {
   return cat.treatments.map((t) => t.name.split('–')[0].trim()).join(' · ')
 }
 
+function serviceHref(cat: ServiceCategory) {
+  const only = cat.treatments.length === 1
+    ? getAllTreatments().find((t) => t.name === cat.treatments[0].name)
+    : undefined
+  return only ? `/behandelingen/${only.slug}` : `/behandelingen#${cat.slug}`
+}
+
 const SHADOW_PY = 16
 
 function Card({ service, cardW }: { service: ServiceCategory; cardW: number }) {
   const imgH = Math.round(cardW * 1.3)
+  const href = serviceHref(service)
+  // Links naar een blok als gewone <a>: Next stapelt anders de ankers (#a#b)
+  const Tag = href.includes('#') ? 'a' : Link
   return (
-    <Link
-      href={`/behandelingen#${service.slug}`}
+    <Tag
+      href={href}
       draggable={false}
       className="group relative shrink-0 overflow-hidden rounded-3xl bg-secondary/30
                  transition-all duration-300 ease-out
@@ -101,7 +112,7 @@ function Card({ service, cardW }: { service: ServiceCategory; cardW: number }) {
           <ArrowUpRight className="h-4 w-4 text-foreground transition-colors duration-300 group-hover:text-background" />
         </div>
       </div>
-    </Link>
+    </Tag>
   )
 }
 

@@ -123,6 +123,14 @@ export function getTreatmentBySlug(slug: string): Treatment | undefined {
   return getAllTreatments().find(t => t.slug === slug)
 }
 
+/** Link naar het categorieblok op het overzicht */
+export function getOverviewHref(slug: string): string {
+  const key = (Object.keys(DATA) as TabKey[]).find((k) =>
+    DATA[k].groups.some((g) => g.items.some((t) => t.slug === slug)),
+  )
+  return key ? `/behandelingen#${key}` : '/behandelingen'
+}
+
 /** Total slot length in minutes = prep + treatment + buffer */
 export function getTotalSlotMinutes(t: Treatment): number {
   return t.prepMinutes + t.durationMinutes + t.bufferMinutes

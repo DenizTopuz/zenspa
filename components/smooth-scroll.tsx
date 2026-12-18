@@ -46,13 +46,29 @@ export function SmoothScroll() {
     }
   }, [])
 
-  // Scroll to top on route change
+  // Bij een paginawissel naar boven, of naar het blok uit de link (#...)
   useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true })
-    } else {
-      window.scrollTo(0, 0)
+    const toTarget = () => {
+      const id = window.location.hash.slice(1)
+      const target = id ? document.getElementById(id) : null
+      const lenis = lenisRef.current
+      if (!target) {
+        if (lenis) lenis.scrollTo(0, { immediate: true })
+        else window.scrollTo(0, 0)
+        return
+      }
+      if (lenis) {
+        lenis.resize()
+        lenis.scrollTo(target, { immediate: true, force: true })
+      } else {
+        target.scrollIntoView({ behavior: 'instant' })
+      }
     }
+    toTarget()
+    if (!window.location.hash) return
+    // Nogmaals als de nieuwe pagina volledig is opgebouwd
+    const retry = window.setTimeout(toTarget, 300)
+    return () => window.clearTimeout(retry)
   }, [pathname])
 
   // Section fade-in — re-run on every route change so newly mounted

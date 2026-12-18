@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight, Check, ChevronDown, Clock, Gift } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { getBookableTreatments } from '@/lib/behandelingen-data'
@@ -237,6 +238,9 @@ export function GiftVoucherPicker() {
             <TreatmentSelect value={slug} onChange={setSlug} disabled={mode !== 'behandeling'} />
           </div>
           <p className="line-clamp-2 text-[14px] leading-snug text-foreground/75">{treatment.description}</p>
+          <Link href={`/behandelingen/${treatment.slug}`} className="w-fit py-1 text-[14px] font-medium text-accent underline underline-offset-4">
+            Meer over deze behandeling
+          </Link>
         </div>
 
         <div

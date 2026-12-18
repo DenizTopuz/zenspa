@@ -521,6 +521,9 @@ function ContactStep({ treatment, slotStart, onSubmit, submitting, error, formRe
       <div className="rounded-2xl border border-foreground/8 bg-accent/4 p-4">
         <p className="text-[13px] font-semibold text-accent/80 mb-2">Jouw keuze</p>
         <p className="font-semibold text-foreground">{treatment.name}</p>
+        <a href={`/behandelingen/${treatment.slug}`} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-[13px] font-medium text-accent underline underline-offset-4">
+          Meer over deze behandeling
+        </a>
         <div className="mt-2 flex flex-col gap-y-1.5 text-[13px] text-foreground/60">
           {slotStart && (
             <>

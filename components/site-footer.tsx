@@ -40,6 +40,7 @@ const navCols = [
       { label: 'Gezicht',            href: '/behandelingen#gezicht' },
       { label: 'Spa pedicure',       href: '/behandelingen#lichaam' },
       { label: 'Permanente Make-up', href: '/behandelingen#pmu' },
+      { label: 'Wimpers & Wenkbrauwen', href: '/behandelingen#wimpers' },
       { label: 'Ontharen',           href: '/behandelingen#ontharen' },
     ],
   },
@@ -91,15 +92,19 @@ export function SiteFooter({ bg = 'bg-background', overlap = false }: { bg?: str
             <nav key={col.heading} aria-label={col.heading} className="flex flex-col gap-5">
               <p className="text-[15px] font-semibold text-white">{col.heading}</p>
               <div className="flex flex-col gap-3">
-                {col.links.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="text-[14px] text-white/48 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {col.links.map((link) => {
+                  // Links naar een blok als gewone <a>: Next stapelt anders de ankers (#a#b)
+                  const Tag = link.href.includes('#') ? 'a' : Link
+                  return (
+                    <Tag
+                      key={link.label}
+                      href={link.href}
+                      className="text-[14px] text-white/48 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </Tag>
+                  )
+                })}
               </div>
             </nav>
           ))}

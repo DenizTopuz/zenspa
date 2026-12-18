@@ -30,7 +30,7 @@ export const serviceCategories: ServiceCategory[] = [
     treatments: [
       {
         name: 'Basis Gezichtsbehandeling',
-        price: '€72,50',
+        price: '€67,50',
         duration: '50 min',
         results: 'Gezuiverde, verzorgde huid na peeling, stomen en het verwijderen van mee-eters.',
         downtime: 'Geen downtime.',

@@ -7,6 +7,7 @@ const TABS = [
   { key: 'gezicht',  label: 'Gezicht'  },
   { key: 'lichaam',  label: 'Pedicure' },
   { key: 'pmu',      label: 'PMU'      },
+  { key: 'wimpers',  label: 'Wimpers'  },
   { key: 'ontharen', label: 'Ontharen' },
 ]
 
@@ -93,7 +94,7 @@ export function BehandelingenPageTabs() {
           href={`#${key}`}
           onClick={() => handleClick(key)}
           className={cn(
-            'flex min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full px-2 py-3 text-[14px] font-semibold leading-none transition-all duration-200',
+            'flex min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full px-1 py-3 text-[12px] sm:text-[14px] font-semibold leading-none transition-all duration-200',
             active === key
               ? 'bg-accent text-white shadow-sm'
               : 'text-foreground/45',

@@ -5,13 +5,14 @@ import { createPortal } from 'react-dom'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Clock, Sparkles, Footprints, Pen, Scissors, ArrowUpRight } from 'lucide-react'
+import { Clock, Sparkles, Footprints, Pen, Scissors, ArrowUpRight, Eye } from 'lucide-react'
 import { DATA, type TabKey, type Treatment } from '@/lib/behandelingen-data'
 
 const TABS: { key: TabKey; label: string; labelMobile?: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { key: 'gezicht',  label: 'Gezicht',            icon: Sparkles },
   { key: 'lichaam',  label: 'Spa pedicure',       labelMobile: 'Pedicure', icon: Footprints },
   { key: 'pmu',      label: 'Permanente Make-up', labelMobile: 'PMU',          icon: Pen },
+  { key: 'wimpers',  label: 'Wimpers',            icon: Eye },
   { key: 'ontharen', label: 'Ontharen',           icon: Scissors },
 ]
 
@@ -248,7 +249,7 @@ export function Behandelingen() {
                     setTimeout(() => { clickLock.current = false }, 1200)
                   }}
                   className={cn(
-                    'flex min-w-0 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-2 py-3 text-[14px] font-semibold leading-none transition-all duration-200',
+                    'flex min-w-0 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-1 py-3 text-[12px] font-semibold leading-none transition-all duration-200',
                     active === key ? 'bg-accent text-white shadow-sm' : 'text-foreground/45',
                   )}
                 >
@@ -276,7 +277,7 @@ export function Behandelingen() {
                     setTimeout(() => { clickLock.current = false }, 1200)
                   }}
                   className={cn(
-                    'flex min-w-0 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-2 py-3 text-[14px] font-semibold leading-none transition-all duration-200',
+                    'flex min-w-0 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-1 py-3 text-[12px] font-semibold leading-none transition-all duration-200',
                     active === key ? 'bg-accent text-white shadow-sm' : 'text-foreground/45',
                   )}
                 >
@@ -297,7 +298,7 @@ export function Behandelingen() {
           >
             <div
               ref={gridRef}
-              className="relative grid grid-cols-2 gap-1.5 md:grid-cols-4 md:gap-2 lg:flex lg:gap-2"
+              className="relative grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-5 md:gap-2 lg:flex lg:gap-2"
             >
               {ind && (
                 <div
@@ -327,8 +328,8 @@ export function Behandelingen() {
                 >
                   <Icon className="h-5 w-5 shrink-0 md:h-6 md:w-6 lg:h-7 lg:w-7" aria-hidden />
                   <span className="font-heading font-semibold leading-none text-[15px] md:text-[18px] lg:text-[21px]">
-                    <span className="md:hidden">{labelMobile ?? label}</span>
-                    <span className="hidden md:inline">{label}</span>
+                    <span className="lg:hidden">{labelMobile ?? label}</span>
+                    <span className="hidden lg:inline">{label}</span>
                   </span>
                 </button>
               ))}
