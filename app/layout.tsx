@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils"
 export const metadata: Metadata = {
   metadataBase: new URL('https://zenspa.nl'),
   alternates: { canonical: './' },
+  // Eigendomsbewijs voor Google Search Console: laten staan
+  verification: { google: 'ENzOY38BfjkKtJDxilpXgraQWavM8TYTKY72RJc-H1Q' },
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
