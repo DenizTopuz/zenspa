@@ -14,8 +14,8 @@ import { OverMijHero } from '@/components/over-mij-hero'
 import { getAllTreatments } from '@/lib/behandelingen-data'
 
 export const metadata = {
-  title: 'Over Çigdem — Schoonheidsspecialiste & oprichter van Zen Spa Almere Buiten',
-  description: 'Maak kennis met Çigdem, gecertificeerd schoonheidsspecialiste en oprichter van Zen Spa in Almere Buiten. Meer dan 25 jaar ervaring in gezichtsbehandelingen, permanente make-up (PMU) en huidverzorging.',
+  title: 'Over Çigdem, schoonheidsspecialiste in Almere — Zen Spa',
+  description: 'Maak kennis met Çigdem, gecertificeerd schoonheidsspecialiste en oprichter van Zen Spa in Almere Buiten, met meer dan 25 jaar ervaring in huid en PMU.',
 }
 
 const personSchema = {

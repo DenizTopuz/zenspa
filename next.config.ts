@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Eén adres voor zoekmachines: www verwijst naar zenspa.nl
+      { source: '/:path*', has: [{ type: 'host', value: 'www.zenspa.nl' }], destination: 'https://zenspa.nl/:path*', permanent: true },
+      { source: '/project', destination: '/behandelingen', permanent: true },
       { source: '/behandelingen/mini-zen-moment', destination: '/behandelingen', permanent: true },
       // URL's van de oude zenspa.nl
       ...[

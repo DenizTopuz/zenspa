@@ -10,8 +10,8 @@ import { InstagramFeed } from '@/components/instagram-feed'
 const TOON_INSTAGRAM: boolean = false
 
 export const metadata = {
-  title: 'Contact — Zen Spa',
-  description: 'Neem contact op met Zen Spa Almere. Maak een afspraak voor een behandeling of stel je vraag via het contactformulier.',
+  title: 'Contact en openingstijden — Zen Spa Almere Buiten',
+  description: 'Zen Spa, Kretastraat 77 in Almere Buiten. Bel of app 06 53 20 77 29, bekijk de openingstijden of stuur een bericht via het contactformulier.',
 }
 
 const infoItems = [

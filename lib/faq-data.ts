@@ -26,7 +26,7 @@ export const pmuFaqs = [
   },
   {
     q: 'Wat is het verschil tussen Microblading, Powder Brows en Combi Brows?',
-    a: 'Microblading (Hairstroke) creëert haar-voor-haar accenten met een ultranaturlijk effect — ideaal bij een drogere huid. Powder Brows geven een zachtere, poederachtige make-up look. Combi Brows combineert beide technieken voor volle, definitieve wenkbrauwen. Welke het beste bij jou past, bespreken we tijdens de intake.',
+    a: 'Microblading (Hairstroke) creëert haar-voor-haar accenten met een ultranatuurlijk effect — ideaal bij een drogere huid. Powder Brows geven een zachtere, poederachtige make-up look. Combi Brows combineert beide technieken voor volle, definitieve wenkbrauwen. Welke het beste bij jou past, bespreken we tijdens de intake.',
   },
 ]
 

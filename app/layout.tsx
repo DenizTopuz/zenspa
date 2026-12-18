@@ -11,6 +11,12 @@ import { cn } from "@/lib/utils"
 export const metadata: Metadata = {
   metadataBase: new URL('https://zenspa.nl'),
   alternates: { canonical: './' },
+  openGraph: {
+    type: 'website',
+    locale: 'nl_NL',
+    siteName: 'Zen Spa',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Gezichtsbehandeling bij Zen Spa in Almere Buiten' }],
+  },
 }
 
 export const viewport: Viewport = {
@@ -32,7 +38,9 @@ const fontMono = Geist_Mono({
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'BeautySalon',
+  '@id': 'https://zenspa.nl/#salon',
   name: 'Zen Spa',
+  areaServed: { '@type': 'City', name: 'Almere' },
   alternateName: 'Zen Spa Almere Buiten',
   description: 'Gecertificeerde schoonheidssalon in Almere Buiten, met 25+ jaar ervaring. Specialisaties: gezichtsbehandelingen, permanente make-up (PMU), microneedling, spa pedicure en ontharen.',
   url: 'https://zenspa.nl',
@@ -62,13 +70,6 @@ const localBusinessSchema = {
     'https://www.instagram.com/cigdemzenspa',
     'https://www.facebook.com/zenspa.almerebuiten',
   ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    reviewCount: '47',
-    bestRating: '5',
-    worstRating: '1',
-  },
   hasMap: 'https://maps.google.com/?q=Kretastraat+77,+1339+VT+Almere',
 }
 

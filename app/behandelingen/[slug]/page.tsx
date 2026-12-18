@@ -20,7 +20,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const t = getTreatmentBySlug(slug)
   if (!t) return {}
-  return { title: `${t.name} — Zen Spa`, description: t.description }
+
+  const naam = t.category === 'Ontharen' ? `Ontharen: ${t.name}` : t.name
+  const title = `${naam} in Almere — Zen Spa`
+  // Beschrijving met prijs en plaats, binnen de ±160 tekens die Google toont
+  const feiten = `${[t.price, t.duration].filter(Boolean).join(', ')} bij Zen Spa in Almere Buiten.`
+  const ruimte = 158 - feiten.length - (naam.length + 2)
+  const tekst = t.description.length <= ruimte
+    ? t.description
+    : `${t.description.slice(0, ruimte).replace(/[\s,;:.—-]+\S*$/, '')}…`
+  const description = `${naam}. ${tekst} ${feiten}`.replace(`${naam}. ${naam}`, naam)
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      locale: 'nl_NL',
+      siteName: 'Zen Spa',
+      images: [{ url: t.image || '/og.jpg', alt: t.name }],
+    },
+  }
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -40,6 +62,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     description: t.description,
     provider: {
       '@type': 'BeautySalon',
+      '@id': 'https://zenspa.nl/#salon',
       name: 'Zen Spa',
       address: {
         '@type': 'PostalAddress',
@@ -64,11 +87,25 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     areaServed: { '@type': 'City', name: 'Almere' },
   }
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zenspa.nl' },
+      { '@type': 'ListItem', position: 2, name: 'Behandelingen', item: 'https://zenspa.nl/behandelingen' },
+      { '@type': 'ListItem', position: 3, name: t.name, item: `https://zenspa.nl/behandelingen/${slug}` },
+    ],
+  }
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <SiteNav />
       <main id="main-content" tabIndex={-1}>

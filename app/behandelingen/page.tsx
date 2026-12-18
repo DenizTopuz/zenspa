@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Clock } from 'lucide-react'
@@ -11,6 +12,10 @@ import { BehandelingenPageTabs } from '@/components/behandelingen-page-tabs'
 import { DATA, type TabKey, type Treatment } from '@/lib/behandelingen-data'
 import { PmuFaqSection } from '@/components/pmu-faq-section'
 
+export const metadata: Metadata = {
+  title: 'Behandelingen en prijzen — Zen Spa Almere Buiten',
+  description: 'Gezichtsbehandelingen, permanente make-up, spa pedicure, wimpers, wenkbrauwen en ontharen in Almere Buiten. Bekijk alle behandelingen met prijzen.',
+}
 
 const CATS: Array<{ key: TabKey; title: string; mobileTitle?: string; desc: string }> = [
   {
