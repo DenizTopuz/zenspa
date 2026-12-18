@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { MapPin, Clock, Phone, Mail } from 'lucide-react'
+import { MapPin, Clock, Phone, Mail, MessageSquarePlus } from 'lucide-react'
 import { OPENING_HOURS_SHORT } from '@/lib/opening-hours'
 import { ZenSpaLogo } from '@/components/logo'
 
@@ -30,7 +30,6 @@ const navCols = [
     links: [
       { label: "FAQ's",                href: '/#faq' },
       { label: 'Cadeaubonnen',         href: '/cadeaubon' },
-      { label: 'Tip of foutje melden', href: '/feedback' },
       { label: 'Privacybeleid',        href: '/privacybeleid' },
       { label: 'Algemene voorwaarden', href: '/algemene-voorwaarden' },
     ],
@@ -86,6 +85,13 @@ export function SiteFooter({ bg = 'bg-background', overlap = false }: { bg?: str
             <p className="text-[15px] leading-[1.75] text-white/55">
               Een rustig moment, met volle aandacht voor jouw huid. Bij Çigdem in Almere Buiten.
             </p>
+            <Link
+              href="/feedback"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10 sm:w-fit"
+            >
+              <MessageSquarePlus className="h-5 w-5 shrink-0" aria-hidden />
+              Tip of foutje melden
+            </Link>
           </div>
 
           {/* Nav columns */}
