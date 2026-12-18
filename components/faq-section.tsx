@@ -97,9 +97,12 @@ export function FaqSection({ className }: { className?: string }) {
             <div className="absolute inset-0 bg-foreground/58" />
 
             <div className="relative flex h-full flex-col items-center justify-center gap-8 px-10 py-16 text-center text-white md:px-14">
-              <p className="text-[13px] font-medium tracking-wide text-white/65">
-                <a href="tel:0653207729" className="hover:text-white transition-colors">06 53 20 77 29</a> · {OPENING_HOURS_SHORT}
-              </p>
+              <div className="flex flex-col items-center gap-3 text-[17px] font-medium leading-[1.6] text-white/85">
+                <a href="tel:0653207729" className="whitespace-nowrap text-[19px] transition-colors hover:text-white">06 53 20 77 29</a>
+                <p>
+                  {OPENING_HOURS_SHORT.split(' · ').map(line => <span key={line} className="block whitespace-nowrap">{line}</span>)}
+                </p>
+              </div>
 
               <h3 className="font-heading text-[36px] leading-[1.1] tracking-tight md:text-[44px]">
                 Weet je niet waar<br />te beginnen?

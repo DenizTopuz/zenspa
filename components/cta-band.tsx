@@ -101,17 +101,21 @@ export function CtaBand() {
           Çigdem staat voor je klaar. De behandelstoel ook.<br className="hidden sm:block" />{' '}
           Het enige wat nog ontbreekt, ben jij.
         </p>
-        <div className="flex flex-col items-center gap-4 text-[13px] text-white/65 sm:flex-row sm:gap-6">
-          <span className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5" aria-hidden /> Kretastraat 77, Almere · ingang tuinzijde
+        <div className="flex flex-col items-center gap-5 text-[16px] leading-[1.6] text-white/80 sm:flex-row sm:gap-5 md:gap-8 md:text-[17px]">
+          <span className="flex items-center gap-2.5 text-left">
+            <MapPin className="h-[18px] w-[18px] shrink-0" aria-hidden />
+            <span className="whitespace-nowrap">Kretastraat 77, Almere<br />Ingang tuinzijde</span>
           </span>
-          <span className="hidden h-3 w-px bg-white/20 sm:block" aria-hidden />
-          <span className="flex items-center gap-2">
-            <Clock className="h-3.5 w-3.5" aria-hidden /> {OPENING_HOURS_SHORT}
+          <span className="hidden h-10 w-px bg-white/25 sm:block" aria-hidden />
+          <span className="flex items-center gap-2.5 text-left">
+            <Clock className="h-[18px] w-[18px] shrink-0" aria-hidden />
+            <span className="whitespace-nowrap">
+              {OPENING_HOURS_SHORT.split(' · ').map(line => <span key={line} className="block">{line}</span>)}
+            </span>
           </span>
-          <span className="hidden h-3 w-px bg-white/20 sm:block" aria-hidden />
-          <a href="tel:0653207729" className="flex items-center gap-2 transition-colors hover:text-white/70">
-            <Phone className="h-3.5 w-3.5" aria-hidden /> 06 53 20 77 29
+          <span className="hidden h-10 w-px bg-white/25 sm:block" aria-hidden />
+          <a href="tel:0653207729" className="flex items-center gap-2.5 whitespace-nowrap transition-colors hover:text-white">
+            <Phone className="h-[18px] w-[18px] shrink-0" aria-hidden /> 06 53 20 77 29
           </a>
         </div>
       </div>
