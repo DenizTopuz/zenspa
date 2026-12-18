@@ -3,7 +3,7 @@ import { getAllTreatments } from '@/lib/behandelingen-data'
 
 const PAGES = [
   '', '/behandelingen', '/boeken', '/over-mij', '/contact', '/parfums',
-  '/cadeaubon', '/privacybeleid', '/algemene-voorwaarden',
+  '/cadeaubon', '/feedback', '/privacybeleid', '/algemene-voorwaarden',
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

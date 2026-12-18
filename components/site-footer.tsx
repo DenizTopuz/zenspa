@@ -30,6 +30,7 @@ const navCols = [
     links: [
       { label: "FAQ's",                href: '/#faq' },
       { label: 'Cadeaubonnen',         href: '/cadeaubon' },
+      { label: 'Feedback geven',       href: '/feedback' },
       { label: 'Privacybeleid',        href: '/privacybeleid' },
       { label: 'Algemene voorwaarden', href: '/algemene-voorwaarden' },
     ],
