@@ -30,7 +30,7 @@ const infoItems = [
   {
     icon: <MapPin className="h-6 w-6 text-foreground/60" aria-hidden />,
     label: 'Adres',
-    value: 'Kretastraat 77\n1339 VT Almere\nIngang tuinzijde',
+    value: 'Kretastraat 77\n1339 VT Almere\nIngang tuinzijde,\nvia de steeg',
     href: 'https://maps.google.com/?q=Kretastraat+77+Almere',
   },
   {
