@@ -93,18 +93,18 @@ export function SiteNav() {
         className={cn(
           'mx-auto flex max-w-[1840px] items-center backdrop-blur-lg transition-all duration-500',
           dark
-            ? 'border-b border-foreground/10 bg-background py-3 pl-5 pr-4 md:py-4 md:pl-7 md:pr-5 shadow-[0_2px_16px_rgba(0,0,0,0.08)] lg:rounded-[100px] lg:border lg:bg-white lg:py-4 lg:pl-10 lg:pr-4 lg:shadow-[0_4px_32px_rgba(0,0,0,0.10)]'
-            : 'rounded-[100px] border border-white/30 bg-white/18 py-3 pl-3 pr-2 md:py-4 md:pl-6 md:pr-4 shadow-[0_2px_20px_rgba(0,0,0,0.06)] lg:pl-10'
+            ? 'border-b border-foreground/10 bg-background py-3 pl-5 pr-4 md:py-4 md:pl-7 md:pr-5 shadow-[0_2px_16px_rgba(0,0,0,0.08)] lg:rounded-[100px] lg:border lg:bg-white lg:py-4 lg:pl-7 lg:pr-4 lg:shadow-[0_4px_32px_rgba(0,0,0,0.10)]'
+            : 'rounded-[100px] border border-white/30 bg-white/18 py-3 pl-3 pr-2 md:py-4 md:pl-6 md:pr-4 shadow-[0_2px_20px_rgba(0,0,0,0.06)] lg:pl-7'
         )}
       >
         {/* Left — nav links (desktop only) */}
-        <nav className="hidden flex-1 items-center gap-10 lg:flex" aria-label="Primaire navigatie">
+        <nav className="hidden flex-1 items-center gap-6 pr-8 lg:flex xl:gap-7 2xl:gap-10" aria-label="Primaire navigatie">
           {links.map((l) => (
             <Link
               key={l.label}
               href={l.href}
               className={cn(
-                'relative whitespace-nowrap text-[19px] transition-colors duration-300',
+                'relative whitespace-nowrap text-[16px] transition-colors duration-300 xl:text-[17px] 2xl:text-[19px]',
                 'after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-current after:transition-[width] after:duration-[650ms] after:ease-out hover:after:w-full',
                 isActive(l.href)
                   ? cn('font-bold', dark ? 'text-foreground' : 'text-white')
@@ -123,7 +123,7 @@ export function SiteNav() {
             <ZenSpaLogo
               className={cn(
                 'w-auto transition-all duration-500',
-                'h-9 sm:h-10 md:h-12 lg:h-16',
+                'h-9 sm:h-10 md:h-12 xl:h-14 2xl:h-16',
                 dark ? 'text-accent' : 'text-white'
               )}
             />
@@ -136,7 +136,7 @@ export function SiteNav() {
           <Link
             href="/boeken"
             className={cn(
-              'hidden items-center gap-2 whitespace-nowrap rounded-[84px] border px-8 py-4 text-[18px] font-medium transition-all duration-300 lg:flex',
+              'hidden items-center gap-2 whitespace-nowrap rounded-[84px] border px-5 py-3 text-[16px] font-medium transition-all duration-300 lg:flex xl:px-6 xl:text-[17px] 2xl:px-8 2xl:py-4 2xl:text-[18px]',
               dark
                 ? 'border-foreground/22 text-foreground hover:bg-foreground hover:text-white'
                 : 'border-white/50 text-white hover:bg-white/20'
