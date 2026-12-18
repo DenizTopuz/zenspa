@@ -6,6 +6,9 @@ import { ContactSection } from '@/components/contact-section'
 import { FaqSection } from '@/components/faq-section'
 import { InstagramFeed } from '@/components/instagram-feed'
 
+// Zet op true om het Instagram-blok weer te tonen
+const TOON_INSTAGRAM: boolean = false
+
 export const metadata = {
   title: 'Contact — Zen Spa',
   description: 'Neem contact op met Zen Spa Almere. Maak een afspraak voor een behandeling of stel je vraag via het contactformulier.',
@@ -125,37 +128,39 @@ export default function ContactPage() {
         </section>
 
         {/* ── Instagram feed ────────────────────────────────────────── */}
-        <section className="section-fade bg-background py-24 md:py-36">
-          <div className="mx-auto max-w-[1840px] px-5 md:px-6">
-            <div className="mb-10 flex items-end justify-between gap-6">
-              <div>
-                <h2 className="font-heading text-[40px] leading-[1.05] tracking-tight md:text-[54px]">
-                  Volg mij op Instagram
-                </h2>
-                <p className="mt-2 text-[17px] text-muted-foreground">@cigdemzenspa</p>
+        {TOON_INSTAGRAM && (
+          <section className="section-fade bg-background py-24 md:py-36">
+            <div className="mx-auto max-w-[1840px] px-5 md:px-6">
+              <div className="mb-10 flex items-end justify-between gap-6">
+                <div>
+                  <h2 className="font-heading text-[40px] leading-[1.05] tracking-tight md:text-[54px]">
+                    Volg mij op Instagram
+                  </h2>
+                  <p className="mt-2 text-[17px] text-muted-foreground">@cigdemzenspa</p>
+                </div>
+                <a
+                  href="https://instagram.com/cigdemzenspa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden shrink-0 items-center gap-2 text-[16px] font-semibold text-foreground underline-offset-4 hover:underline sm:flex"
+                >
+                  Volgen op Instagram ›
+                </a>
               </div>
+  
+              <InstagramFeed />
+  
               <a
                 href="https://instagram.com/cigdemzenspa"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden shrink-0 items-center gap-2 text-[16px] font-semibold text-foreground underline-offset-4 hover:underline sm:flex"
+                className="mt-8 flex items-center gap-2 text-[16px] font-semibold text-foreground underline-offset-4 hover:underline sm:hidden"
               >
                 Volgen op Instagram ›
               </a>
             </div>
-
-            <InstagramFeed />
-
-            <a
-              href="https://instagram.com/cigdemzenspa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 flex items-center gap-2 text-[16px] font-semibold text-foreground underline-offset-4 hover:underline sm:hidden"
-            >
-              Volgen op Instagram ›
-            </a>
-          </div>
-        </section>
+          </section>
+        )}
 
       </main>
       <SiteFooter bg="bg-background" />
