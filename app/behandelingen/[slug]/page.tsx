@@ -118,7 +118,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                 {/* CTA */}
                 <div className="sm:ml-auto">
                   <Link
-                    href={`/boeken?behandeling=${encodeURIComponent(t.name)}`}
+                    href={`/boeken?behandeling=${t.slug}`}
                     className="inline-flex items-center gap-3 rounded-full bg-foreground px-8 py-4 text-[15px] font-semibold text-background transition-all duration-300 hover:scale-[1.03] hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                   >
                     Maak een afspraak

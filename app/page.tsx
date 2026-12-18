@@ -38,7 +38,7 @@ const processSteps = [
 
 export const metadata = {
   title: 'Zen Spa — Schoonheidssalon in Almere Buiten',
-  description: 'Zen Spa in Almere Buiten — professionele huidverzorging, permanente make-up en pedicure. Çigdem, gecertificeerd schoonheidsspecialiste met 25+ jaar ervaring. Online afspraken mogelijk.',
+  description: 'Zen Spa in Almere Buiten — professionele huidverzorging, permanente make-up en pedicure. Çigdem, gecertificeerd schoonheidsspecialiste met 25+ jaar ervaring. Vraag online een afspraak aan.',
 }
 
 const faqSchema = {

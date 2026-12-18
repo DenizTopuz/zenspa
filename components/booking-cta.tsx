@@ -64,13 +64,13 @@ export function BookingCTA({ underFooter = false }: { underFooter?: boolean }) {
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-3xl px-6 py-20 text-center text-white md:py-56">
         <p className="text-[13px] font-semibold tracking-[0.22em] text-white/60 uppercase">
-          Klaar om te boeken?
+          Klaar voor een afspraak?
         </p>
         <h2 className="mt-5 font-heading text-[48px] leading-[1.08] tracking-tight md:text-[64px] lg:text-[76px]">
           Jouw Behandeling Wacht.
         </h2>
         <p className="mx-auto mt-6 max-w-[480px] text-[17px] leading-[1.8] text-white/70">
-          Soms zijn er nog dezelfde dag afspraken beschikbaar. Reserveer jouw moment en laat de rest aan mij over.
+          Soms zijn er nog dezelfde dag afspraken beschikbaar. Vraag jouw moment aan en laat de rest aan mij over.
         </p>
         <Link
           href="/boeken"

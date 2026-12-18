@@ -34,7 +34,7 @@ export const pmuFaqs = [
 export const faqs = [
   {
     q: 'Moet ik vooraf reserveren?',
-    a: 'Ja, ik adviseer om minimaal 48 uur van tevoren te boeken, zodat je zeker bent van je voorkeurstijd. Soms is er nog dezelfde dag plek; bekijk de beschikbaarheid online of bel me op 06 53 20 77 29.',
+    a: 'Ja, ik adviseer om minimaal 48 uur van tevoren te boeken, zodat je zeker bent van je voorkeurstijd. Vraag een afspraak aan via de website of bel me op 06 53 20 77 29.',
   },
   {
     q: 'Hoe vroeg moet ik aanwezig zijn?',

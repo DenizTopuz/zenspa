@@ -10,14 +10,16 @@ import { ZenSpaLogo } from '@/components/logo'
 import { DATA, getTreatmentBySlug, type Treatment, type TabKey } from '@/lib/behandelingen-data'
 import { cn } from '@/lib/utils'
 import { BUSINESS_DAYS } from '@/lib/opening-hours'
+import { ONLINE_BOEKEN } from '@/lib/booking-config'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const TZ = 'Europe/Amsterdam'
 const NL_MONTHS = ['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December']
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'gezicht',  label: 'Gezicht' },
-  { key: 'lichaam',  label: 'Spa pedicure' },
+  { key: 'lichaam',  label: 'Pedicure' },
   { key: 'pmu',      label: 'PMU' },
+  { key: 'wimpers',  label: 'Wimpers' },
   { key: 'ontharen', label: 'Ontharen' },
 ]
 
@@ -58,14 +60,18 @@ function isBusinessDay(dateStr: string): boolean {
 
 // ── Step indicator ─────────────────────────────────────────────────────────────
 function StepBar({ step }: { step: number }) {
-  const steps = ['Behandeling', 'Datum & tijd', 'Gegevens', 'Bevestiging']
+  const steps = ONLINE_BOEKEN
+    ? ['Behandeling', 'Datum & tijd', 'Gegevens', 'Bevestiging']
+    : ['Behandeling', 'Gegevens', 'Verzonden']
+  // Zonder online boeken wordt stap 2 (datum & tijd) overgeslagen
+  const current = !ONLINE_BOEKEN && step > 2 ? step - 1 : step
   return (
     <div className="mb-5">
       <div className="flex items-start">
         {steps.map((label, i) => {
           const num = i + 1
-          const done = num < step
-          const active = num === step
+          const done = num < current
+          const active = num === current
           return (
             <Fragment key={i}>
               {i > 0 && (
@@ -161,7 +167,7 @@ function TreatmentStep({ selected, onSelect }: {
                 key={t.key}
                 onClick={() => setTab(t.key)}
                 className={cn(
-                  'flex-1 rounded-full py-4 text-[14px] font-semibold leading-none transition-all duration-200',
+                  'flex-1 rounded-full py-4 text-[12px] sm:text-[14px] font-semibold leading-none transition-all duration-200',
                   tab === t.key ? 'bg-accent text-white shadow-sm' : 'text-foreground/45'
                 )}
               >
@@ -184,7 +190,7 @@ function TreatmentStep({ selected, onSelect }: {
                 key={t.key}
                 onClick={() => setTab(t.key)}
                 className={cn(
-                  'flex-1 rounded-full py-4 text-[14px] font-semibold leading-none transition-all duration-200',
+                  'flex-1 rounded-full py-4 text-[12px] sm:text-[14px] font-semibold leading-none transition-all duration-200',
                   tab === t.key ? 'bg-accent text-white shadow-sm' : 'text-foreground/45'
                 )}
               >
@@ -484,11 +490,13 @@ function DateTimeStep({ treatment, selectedDate, selectedSlot, onDateSelect, onS
   )
 }
 
+type ContactData = { name: string; email: string; phone: string; notes: string; preference: string; website: string }
+
 // ── Step 3: Contactgegevens ───────────────────────────────────────────────────
 function ContactStep({ treatment, slotStart, onSubmit, submitting, error, formRef }: {
   treatment: Treatment
-  slotStart: string
-  onSubmit: (data: { name: string; email: string; phone: string; notes: string }) => void
+  slotStart: string | null
+  onSubmit: (data: ContactData) => void
   submitting: boolean
   error: string | null
   formRef: React.RefObject<HTMLFormElement | null>
@@ -497,6 +505,8 @@ function ContactStep({ treatment, slotStart, onSubmit, submitting, error, formRe
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [notes, setNotes] = useState('')
+  const [preference, setPreference] = useState('')
+  const [website, setWebsite] = useState('')
 
   const inputCls = 'w-full rounded-xl border border-foreground/12 bg-secondary/20 px-4 py-3 text-[15px] text-foreground placeholder:text-foreground/35 focus:border-accent/60 focus:bg-background focus:outline-none transition-colors'
 
@@ -504,7 +514,7 @@ function ContactStep({ treatment, slotStart, onSubmit, submitting, error, formRe
     <div className="space-y-6">
       <div>
         <h2 className="font-heading text-[28px] leading-tight tracking-tight md:text-[36px]">Jouw gegevens</h2>
-        <p className="mt-1 text-[15px] text-foreground/68">Vul je contactgegevens in om de aanvraag te voltooien.</p>
+        <p className="mt-1 text-[15px] text-foreground/68">{ONLINE_BOEKEN ? 'Vul je contactgegevens in om de aanvraag te voltooien.' : 'Ik neem contact met je op om samen een moment te plannen.'}</p>
       </div>
 
       {/* Booking summary */}
@@ -512,14 +522,18 @@ function ContactStep({ treatment, slotStart, onSubmit, submitting, error, formRe
         <p className="text-[13px] font-semibold text-accent/80 mb-2">Jouw keuze</p>
         <p className="font-semibold text-foreground">{treatment.name}</p>
         <div className="mt-2 flex flex-col gap-y-1.5 text-[13px] text-foreground/60">
-          <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
-            <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span>{formatDateLong(slotStart.slice(0, 10))}</span>
-          </span>
-          <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
-            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span>{formatTime(slotStart)}</span>
-          </span>
+          {slotStart && (
+            <>
+              <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
+                <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span>{formatDateLong(slotStart.slice(0, 10))}</span>
+              </span>
+              <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
+                <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span>{formatTime(slotStart)}</span>
+              </span>
+            </>
+          )}
           {treatment.duration && (
             <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
               <Timer className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -537,7 +551,7 @@ function ContactStep({ treatment, slotStart, onSubmit, submitting, error, formRe
 
       <form
         ref={formRef}
-        onSubmit={e => { e.preventDefault(); onSubmit({ name, email, phone, notes }) }}
+        onSubmit={e => { e.preventDefault(); onSubmit({ name, email, phone, notes, preference, website }) }}
         className="space-y-3"
       >
         <div>
@@ -552,6 +566,14 @@ function ContactStep({ treatment, slotStart, onSubmit, submitting, error, formRe
           <label className="mb-1 block text-[13px] font-medium text-foreground/75">Telefoonnummer <span className="text-accent">*</span></label>
           <input type="tel" value={phone} onChange={e => setPhone(e.target.value)} required placeholder="06 12 34 56 78" className={inputCls} />
         </div>
+        {!ONLINE_BOEKEN && (
+          <div>
+            <label htmlFor="voorkeur" className="mb-1 block text-[13px] font-medium text-foreground/75">Wanneer komt het je uit? <span className="text-foreground/55 font-normal">(optioneel)</span></label>
+            <input id="voorkeur" value={preference} onChange={e => setPreference(e.target.value)} maxLength={200} placeholder="Bijv. liefst in de ochtend" className={inputCls} />
+          </div>
+        )}
+        {/* Valkuil voor spambots: mensen zien dit veld niet */}
+        <input name="website" value={website} onChange={e => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
         <div>
           <label className="mb-1 block text-[13px] font-medium text-foreground/75">Opmerking <span className="text-foreground/55 font-normal">(optioneel)</span></label>
           <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={3} placeholder="Bijzonderheden, wensen of vragen…" className={`${inputCls} resize-none`} />
@@ -594,13 +616,13 @@ function ContactStep({ treatment, slotStart, onSubmit, submitting, error, formRe
 }
 
 // ── Step 4: Bevestiging ───────────────────────────────────────────────────────
-function ConfirmStep({ treatment, slotStart }: { treatment: Treatment; slotStart: string }) {
+function ConfirmStep({ treatment, slotStart }: { treatment: Treatment; slotStart: string | null }) {
   return (
     <div className="py-8 space-y-5">
       <div>
         <h2 className="font-heading text-[32px] tracking-tight md:text-[40px]">Aanvraag ontvangen!</h2>
         <p className="mt-3 text-[16px] text-foreground/55">
-          Ik neem zo snel mogelijk contact met je op om de afspraak te bevestigen.
+          {ONLINE_BOEKEN ? 'Ik neem zo snel mogelijk contact met je op om de afspraak te bevestigen.' : 'Ik neem zo snel mogelijk contact met je op om samen een moment te plannen.'}
         </p>
       </div>
 
@@ -608,14 +630,18 @@ function ConfirmStep({ treatment, slotStart }: { treatment: Treatment; slotStart
         <p className="text-[13px] font-semibold text-foreground/40 uppercase tracking-wide">Samenvatting</p>
         <p className="font-semibold text-foreground text-[16px]">{treatment.name}</p>
         <div className="mt-2 flex flex-col gap-y-1.5 text-[13px] text-foreground/60">
-          <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
-            <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span>{formatDateLong(slotStart.slice(0, 10))}</span>
-          </span>
-          <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
-            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span>{formatTime(slotStart)}</span>
-          </span>
+          {slotStart && (
+            <>
+              <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
+                <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span>{formatDateLong(slotStart.slice(0, 10))}</span>
+              </span>
+              <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
+                <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span>{formatTime(slotStart)}</span>
+              </span>
+            </>
+          )}
           {treatment.duration && (
             <span className="grid grid-cols-[16px_1fr] items-center gap-x-2">
               <Timer className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -650,7 +676,7 @@ function BookingWizard() {
   const preSlug = searchParams.get('behandeling')
 
   const preloadedTreatment = preSlug ? (getTreatmentBySlug(preSlug) ?? null) : null
-  const [step, setStep] = useState<1 | 2 | 3 | 4>(preloadedTreatment ? 2 : 1)
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(preloadedTreatment ? (ONLINE_BOEKEN ? 2 : 3) : 1)
   const [treatment, setTreatment] = useState<Treatment | null>(preloadedTreatment)
   const [date, setDate] = useState<string | null>(null)
   const [slotStart, setSlotStart] = useState<string | null>(null)
@@ -664,12 +690,12 @@ function BookingWizard() {
     3: true,
   }
 
-  async function handleSubmit(data: { name: string; email: string; phone: string; notes: string }) {
-    if (!treatment || !slotStart) return
+  async function handleSubmit(data: ContactData) {
+    if (!treatment || (ONLINE_BOEKEN && !slotStart)) return
     setSubmitting(true)
     setSubmitError(null)
     try {
-      const res = await fetch('/api/bookings', {
+      const res = await fetch(ONLINE_BOEKEN ? '/api/bookings' : '/api/aanvraag', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -679,6 +705,8 @@ function BookingWizard() {
           customer_phone: data.phone,
           start_time: slotStart,
           notes: data.notes,
+          preference: data.preference,
+          website: data.website,
         }),
       })
       const json = await res.json()
@@ -730,7 +758,7 @@ function BookingWizard() {
                 onSlotSelect={(iso) => { setSlotStart(iso); setTimeout(() => setStep(3), 350) }}
               />
             )}
-            {step === 3 && treatment && slotStart && (
+            {step === 3 && treatment && (!ONLINE_BOEKEN || slotStart) && (
               <ContactStep
                 treatment={treatment}
                 slotStart={slotStart}
@@ -740,7 +768,7 @@ function BookingWizard() {
                 formRef={contactFormRef}
               />
             )}
-            {step === 4 && treatment && slotStart && (
+            {step === 4 && treatment && (
               <ConfirmStep treatment={treatment} slotStart={slotStart} />
             )}
           </div>
@@ -761,10 +789,10 @@ function BookingWizard() {
               <p className="text-[22px] font-bold leading-tight text-accent">{treatment?.price}</p>
             </div>
             <button
-              onClick={() => setStep(2)}
+              onClick={() => setStep(ONLINE_BOEKEN ? 2 : 3)}
               className="flex shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-3.5 text-[14px] font-semibold text-white transition-all duration-200 hover:bg-accent/88"
             >
-              Kies dag en tijd <ChevronRight className="h-4 w-4" />
+              {ONLINE_BOEKEN ? 'Kies dag en tijd' : 'Verder'} <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -775,7 +803,7 @@ function BookingWizard() {
         <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-foreground/8 bg-background/96 px-4 py-3 backdrop-blur-sm md:px-6">
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             <button
-              onClick={() => setStep(2)}
+              onClick={() => setStep(ONLINE_BOEKEN ? 2 : 1)}
               className="flex shrink-0 items-center gap-1 rounded-full border border-foreground/15 px-5 py-3 text-[14px] font-medium text-foreground/55 transition-colors hover:bg-foreground/4"
             >
               <ChevronLeft className="h-4 w-4" /> Terug

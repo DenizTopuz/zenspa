@@ -36,17 +36,9 @@ create index if not exists blocked_time_idx    on public.blocked_times (start_ti
 alter table public.bookings      enable row level security;
 alter table public.blocked_times enable row level security;
 
--- Klanten mogen boekingen aanmaken (anoniem)
-create policy "Iedereen mag een boeking aanmaken"
-  on public.bookings for insert
-  to anon
-  with check (true);
-
--- Klanten mogen hun eigen boeking lezen op basis van e-mail
-create policy "Klant leest eigen boeking"
-  on public.bookings for select
-  to anon
-  using (true);
+-- Geen policies voor anon: alle toegang loopt via de API-routes (service role)
+drop policy if exists "Iedereen mag een boeking aanmaken" on public.bookings;
+drop policy if exists "Klant leest eigen boeking" on public.bookings;
 
 -- Alles voor de service role (admin API routes)
 create policy "Service role heeft volledige toegang tot bookings"

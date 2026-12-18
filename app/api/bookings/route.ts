@@ -3,6 +3,7 @@ import { Resend } from 'resend'
 import { createServiceClient } from '@/lib/supabase/server'
 import { getTreatmentBySlug, getTotalSlotMinutes } from '@/lib/behandelingen-data'
 import type { BookingInsert } from '@/lib/supabase/types'
+import { ONLINE_BOEKEN } from '@/lib/booking-config'
 
 const TEST_OVERRIDE_EMAIL = process.env.EMAIL_TEST_OVERRIDE ?? null
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://zenspa.nl'
@@ -82,6 +83,10 @@ async function sendEmails(booking: {
 }
 
 export async function POST(req: NextRequest) {
+  if (!ONLINE_BOEKEN) {
+    return NextResponse.json({ error: 'Online boeken is tijdelijk niet beschikbaar' }, { status: 503 })
+  }
+
   let body: unknown
   try { body = await req.json() } catch {
     return NextResponse.json({ error: 'Ongeldige JSON' }, { status: 400 })
@@ -201,7 +206,8 @@ export async function POST(req: NextRequest) {
 
   const id = (data as { id: string }).id
 
-  sendEmails({
+  // Awaiten: op Vercel kan de functie na de respons stoppen voordat de mail weg is
+  await sendEmails({
     id,
     treatment_name: treatment.name,
     customer_name: customer_name.trim(),

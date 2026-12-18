@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/behandelingen/mini-zen-moment', destination: '/behandelingen', permanent: true },
+      // URL's van de oude zenspa.nl
+      ...[
+        'lichaamsbehandelingen',
+        'lichaamsbehandelingen-2',
+        'gezichtsbehandelingen',
+        'ontharingsbehandelingen',
+        'haar-make-up',
+        'wimpers-en-wenkbrauwen',
+      ].map((slug) => ({ source: `/${slug}`, destination: '/behandelingen', permanent: true })),
     ]
   },
   async headers() {

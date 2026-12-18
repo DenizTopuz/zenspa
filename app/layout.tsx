@@ -1,11 +1,16 @@
 import { Geist, Geist_Mono, Nunito_Sans, EB_Garamond } from "next/font/google"
-import type { Viewport } from "next"
+import type { Metadata, Viewport } from "next"
 import { ViewTransition } from "react"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { cn } from "@/lib/utils"
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://zenspa.nl'),
+  alternates: { canonical: './' },
+}
 
 export const viewport: Viewport = {
   width: 'device-width',

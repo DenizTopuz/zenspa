@@ -93,7 +93,7 @@ export async function PATCH(req: NextRequest) {
     const cancelLink = `${BASE_URL}/annuleren?id=${booking.id}`
 
     if (status === 'confirmed') {
-      resend.emails.send({
+      await resend.emails.send({
         from: `Zen Spa <${FROM_DOMAIN}>`,
         to: [to],
         subject: 'Je afspraak is bevestigd – Zen Spa',
@@ -113,7 +113,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     if (status === 'rejected') {
-      resend.emails.send({
+      await resend.emails.send({
         from: `Zen Spa <${FROM_DOMAIN}>`,
         to: [to],
         subject: 'Update over je aanvraag – Zen Spa',
