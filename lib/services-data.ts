@@ -187,8 +187,8 @@ export const serviceCategories: ServiceCategory[] = [
     tagline: 'Open blik zonder make-up',
     description:
       'Van een lashlift die je eigen wimpers omhoog tilt tot wimperextensions en wenkbrauwen epileren en verven. Voor een verzorgde, uitgestreken blik elke dag.',
-    image: '/svc-gezicht.jpg',
-    imgPos: '45% 35%',
+    image: '/lashlift.jpg',
+    imgPos: '46% 48%',
     popular: false,
     treatments: [
       {
