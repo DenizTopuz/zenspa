@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { MessageSquarePlus, X } from 'lucide-react'
+import { X } from 'lucide-react'
 
 const TYPES = ['Ik mis iets', 'Ik zag een foutje', 'Ik heb een tip', 'Iets anders']
 const inputCls = 'w-full rounded-xl border border-foreground/12 bg-secondary/20 px-4 py-3 text-[16px] text-foreground placeholder:text-foreground/35 focus:border-accent/60 focus:bg-background focus:outline-none transition-colors'
@@ -36,9 +36,8 @@ export function FeedbackWidget() {
         onClick={open}
         aria-haspopup="dialog"
         aria-label="Feedback geven"
-        className="fixed bottom-24 right-0 z-50 flex flex-col items-center gap-2.5 rounded-l-2xl border border-r-0 border-white/40 bg-accent px-2.5 py-4 text-white shadow-[0_4px_20px_rgba(0,0,0,0.28)] transition-[padding] hover:pr-4"
+        className="fixed bottom-24 right-0 z-50 flex flex-col items-center rounded-l-2xl border border-r-0 border-white/40 bg-accent px-2.5 py-5 text-white shadow-[0_4px_20px_rgba(0,0,0,0.28)] transition-[padding] hover:pr-4"
       >
-        <MessageSquarePlus className="h-5 w-5" aria-hidden />
         <span className="rotate-180 text-[14px] font-semibold tracking-[0.08em] [writing-mode:vertical-rl]">Feedback</span>
       </button>
 
