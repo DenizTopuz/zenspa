@@ -3,7 +3,8 @@ import { Resend } from 'resend'
 import { createLimiter, esc, FROM, isEmail, SALON_EMAIL, TEST_OVERRIDE_EMAIL, text } from '@/lib/form-mail'
 
 const limited = createLimiter()
-const UNAVAILABLE = 'Versturen lukt nu niet. Mail je reactie naar info@zenspa.nl.'
+const TYPES = ['Ik mis iets', 'Ik zag een foutje', 'Ik heb een tip', 'Iets anders']
+const UNAVAILABLE = 'Versturen lukt nu niet. Mail je bericht naar info@zenspa.nl.'
 
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>
@@ -17,11 +18,11 @@ export async function POST(req: NextRequest) {
   const name = text(body.name, 100)
   const email = text(body.email, 200).toLowerCase()
   const message = text(body.message, 1500)
-  const rating = Number(body.rating)
-  const stars = Number.isInteger(rating) && rating >= 1 && rating <= 5 ? rating : null
+  const where = text(body.where, 200)
+  const type = TYPES.find((t) => t === body.type) ?? 'Iets anders'
 
   if (!message) {
-    return NextResponse.json({ error: 'Schrijf eerst je reactie' }, { status: 400 })
+    return NextResponse.json({ error: 'Schrijf eerst je bericht' }, { status: 400 })
   }
   if (email && !isEmail(email)) {
     return NextResponse.json({ error: 'Controleer je e-mailadres' }, { status: 400 })
@@ -38,11 +39,12 @@ export async function POST(req: NextRequest) {
     from: `Zen Spa website <${FROM}>`,
     to: [TEST_OVERRIDE_EMAIL ?? SALON_EMAIL],
     ...(email ? { replyTo: email } : {}),
-    subject: `Feedback${stars ? ` (${stars}/5)` : ''} – ${name || 'anoniem'}`,
+    subject: `Website: ${type} – ${name || 'anoniem'}`,
     html: `
-      <p><strong>Nieuwe feedback via de website</strong></p>
+      <p><strong>Nieuw bericht via de website</strong></p>
       <ul>
-        <li><strong>Cijfer:</strong> ${stars ? `${stars} van 5` : 'niet gegeven'}</li>
+        <li><strong>Soort:</strong> ${type}</li>
+        <li><strong>Pagina:</strong> ${esc(where) || 'niet opgegeven'}</li>
         <li><strong>Naam:</strong> ${esc(name) || 'anoniem'}</li>
         <li><strong>E-mail:</strong> ${esc(email) || 'niet opgegeven'}</li>
       </ul>
