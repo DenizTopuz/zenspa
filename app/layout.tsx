@@ -5,6 +5,7 @@ import { ViewTransition } from "react"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SmoothScroll } from "@/components/smooth-scroll"
+import { FeedbackWidget } from "@/components/feedback-widget"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -90,6 +91,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SmoothScroll />
           <ViewTransition default="page-fade">{children}</ViewTransition>
+          <FeedbackWidget />
         </ThemeProvider>
       </body>
     </html>

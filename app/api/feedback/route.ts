@@ -15,7 +15,6 @@ export async function POST(req: NextRequest) {
   // Valkuilveld ingevuld: doen alsof het gelukt is
   if (body.website) return NextResponse.json({ ok: true }, { status: 201 })
 
-  const name = text(body.name, 100)
   const email = text(body.email, 200).toLowerCase()
   const message = text(body.message, 1500)
   const where = text(body.where, 200)
@@ -39,13 +38,12 @@ export async function POST(req: NextRequest) {
     from: `Zen Spa website <${FROM}>`,
     to: [TEST_OVERRIDE_EMAIL ?? SALON_EMAIL],
     ...(email ? { replyTo: email } : {}),
-    subject: `Website: ${type} – ${name || 'anoniem'}`,
+    subject: `Website: ${type} – ${where || 'onbekende pagina'}`,
     html: `
       <p><strong>Nieuw bericht via de website</strong></p>
       <ul>
         <li><strong>Soort:</strong> ${type}</li>
         <li><strong>Pagina:</strong> ${esc(where) || 'niet opgegeven'}</li>
-        <li><strong>Naam:</strong> ${esc(name) || 'anoniem'}</li>
         <li><strong>E-mail:</strong> ${esc(email) || 'niet opgegeven'}</li>
       </ul>
       <p>${esc(message).replace(/\n/g, '<br/>')}</p>

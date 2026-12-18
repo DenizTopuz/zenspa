@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { ZenSpaLogo } from '@/components/logo'
-import { Phone, X, CalendarCheck, MessageCircle, Menu, MessageSquarePlus } from 'lucide-react'
+import { Phone, X, CalendarCheck, MessageCircle, Menu } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const links = [
@@ -262,14 +262,6 @@ export function SiteNav() {
           <a href="tel:0653207729" className="flex items-center gap-1.5 py-1.5"><Phone className="h-3.5 w-3.5" aria-hidden />Bel Çigdem</a>
           <a href="https://wa.me/31653207729" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 py-1.5"><MessageCircle className="h-3.5 w-3.5" aria-hidden />WhatsApp</a>
         </div>
-        <Link
-          href="/feedback"
-          onClick={() => setOpen(false)}
-          className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-5 text-[14px] font-medium text-primary-foreground"
-        >
-          <MessageSquarePlus className="h-4 w-4" aria-hidden />
-          Tip of foutje melden
-        </Link>
         <button
           type="button"
           onClick={() => setOpen(false)}
