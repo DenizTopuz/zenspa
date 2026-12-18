@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { getTreatmentBySlug } from '@/lib/behandelingen-data'
-import { createLimiter, esc, FROM, isEmail, SALON_EMAIL, TEST_OVERRIDE_EMAIL, text } from '@/lib/form-mail'
+import { createLimiter, esc, FROM, isEmail, recipients, SALON_EMAIL, spamReason, TEST_OVERRIDE_EMAIL, text } from '@/lib/form-mail'
 
 const UNAVAILABLE = 'Versturen lukt nu niet. Bel me op 06 53 20 77 29 of mail naar info@zenspa.nl.'
 
@@ -29,6 +29,8 @@ export async function POST(req: NextRequest) {
   if (!treatment?.bookable) {
     return NextResponse.json({ error: 'Behandeling niet gevonden' }, { status: 404 })
   }
+  const spam = spamReason(req.headers, body.elapsed, [name, preference, notes])
+  if (spam) return NextResponse.json({ error: spam }, { status: 400 })
 
   if (limited(req.headers)) {
     return NextResponse.json({ error: 'Te veel aanvragen. Bel me op 06 53 20 77 29.' }, { status: 429 })
@@ -42,7 +44,7 @@ export async function POST(req: NextRequest) {
   // Er wordt niets opgeslagen: deze mail is de aanvraag, dus een fout moet de klant zien
   const { error } = await resend.emails.send({
     from: `Zen Spa website <${FROM}>`,
-    to: [TEST_OVERRIDE_EMAIL ?? SALON_EMAIL],
+    ...recipients(),
     replyTo: email,
     subject: `Afspraakaanvraag: ${treatment.name} – ${name}`,
     html: `

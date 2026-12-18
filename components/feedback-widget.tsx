@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { X } from 'lucide-react'
+import { useElapsed } from '@/lib/use-elapsed'
 
 const TYPES = ['Ik mis iets', 'Ik zag een foutje', 'Ik heb een tip', 'Iets anders']
 const inputCls = 'w-full rounded-xl border border-foreground/12 bg-secondary/20 px-4 py-3 text-[16px] text-foreground placeholder:text-foreground/35 focus:border-accent/60 focus:bg-background focus:outline-none transition-colors'
@@ -67,6 +68,7 @@ export function FeedbackWidget() {
 
 function FeedbackForm({ page, onDone }: { page: { name: string; path: string }; onDone: () => void }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
+  const elapsed = useElapsed()
   const [error, setError] = useState<string | null>(null)
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -78,7 +80,7 @@ function FeedbackForm({ page, onDone }: { page: { name: string; path: string }; 
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, where: `${page.name} (${page.path})` }),
+        body: JSON.stringify({ ...data, where: `${page.name} (${page.path})`, elapsed: elapsed() }),
       })
       if (res.ok) return setState('sent')
       const json = await res.json()

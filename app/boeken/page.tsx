@@ -11,6 +11,7 @@ import { DATA, getTreatmentBySlug, type Treatment, type TabKey } from '@/lib/beh
 import { cn } from '@/lib/utils'
 import { BUSINESS_DAYS } from '@/lib/opening-hours'
 import { ONLINE_BOEKEN } from '@/lib/booking-config'
+import { useElapsed } from '@/lib/use-elapsed'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const TZ = 'Europe/Amsterdam'
@@ -686,6 +687,7 @@ function BookingWizard() {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const contactFormRef = useRef<HTMLFormElement>(null)
+  const elapsed = useElapsed()
 
   const canGoNext: Record<number, boolean> = {
     1: !!treatment,
@@ -709,6 +711,7 @@ function BookingWizard() {
           start_time: slotStart,
           notes: data.notes,
           preference: data.preference,
+          elapsed: elapsed(),
           website: data.website,
         }),
       })

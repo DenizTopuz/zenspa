@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { recipients } from '@/lib/form-mail'
 import { createServiceClient } from '@/lib/supabase/server'
 
 const TEST_OVERRIDE_EMAIL = process.env.EMAIL_TEST_OVERRIDE ?? null
@@ -110,7 +111,7 @@ export async function POST(req: NextRequest) {
       }).catch((e: unknown) => console.error('Email error:', e)),
       resend.emails.send({
         from: `Zen Spa Boekingen <${FROM_DOMAIN}>`,
-        to: [to('info@zenspa.nl')],
+        ...recipients(),
         subject: `Afspraak geannuleerd: ${esc(booking.treatment_name)} – ${esc(booking.customer_name)}`,
         html: `
           <p>De volgende afspraak is door de klant geannuleerd:</p>

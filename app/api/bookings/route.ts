@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { recipients } from '@/lib/form-mail'
 import { createServiceClient } from '@/lib/supabase/server'
 import { getTreatmentBySlug, getTotalSlotMinutes } from '@/lib/behandelingen-data'
 import type { BookingInsert } from '@/lib/supabase/types'
@@ -63,7 +64,7 @@ async function sendEmails(booking: {
     }),
     resend.emails.send({
       from: `Zen Spa Boekingen <${FROM_DOMAIN}>`,
-      to: [to('info@zenspa.nl')],
+      ...recipients(),
       subject: `Nieuwe aanvraag: ${esc(booking.treatment_name)} – ${esc(booking.customer_name)}`,
       html: `
         <p><strong>Nieuwe boekingsaanvraag</strong></p>

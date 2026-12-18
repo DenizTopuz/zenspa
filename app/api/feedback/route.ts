@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
-import { createLimiter, esc, FROM, isEmail, SALON_EMAIL, TEST_OVERRIDE_EMAIL, text } from '@/lib/form-mail'
+import { createLimiter, esc, FROM, isEmail, MAIL_FEEDBACK, recipients, spamReason, text } from '@/lib/form-mail'
 
 const limited = createLimiter()
 const TYPES = ['Ik mis iets', 'Ik zag een foutje', 'Ik heb een tip', 'Iets anders']
@@ -23,6 +23,8 @@ export async function POST(req: NextRequest) {
   if (!message) {
     return NextResponse.json({ error: 'Schrijf eerst je bericht' }, { status: 400 })
   }
+  const spam = spamReason(req.headers, body.elapsed, [message])
+  if (spam) return NextResponse.json({ error: spam }, { status: 400 })
   if (email && !isEmail(email)) {
     return NextResponse.json({ error: 'Controleer je e-mailadres' }, { status: 400 })
   }
@@ -36,7 +38,7 @@ export async function POST(req: NextRequest) {
   // Er wordt niets opgeslagen: deze mail is de feedback, dus een fout moet de bezoeker zien
   const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
     from: `Zen Spa website <${FROM}>`,
-    to: [TEST_OVERRIDE_EMAIL ?? SALON_EMAIL],
+    ...recipients(MAIL_FEEDBACK),
     ...(email ? { replyTo: email } : {}),
     subject: `Website: ${type} – ${where || 'onbekende pagina'}`,
     html: `

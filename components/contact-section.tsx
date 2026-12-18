@@ -2,10 +2,12 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import { useElapsed } from '@/lib/use-elapsed'
 import { Phone, MapPin, Clock } from 'lucide-react'
 
 export function ContactSection({ className }: { className?: string }) {
   const [submitted, setSubmitted] = useState(false)
+  const elapsed = useElapsed()
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -18,7 +20,7 @@ export function ContactSection({ className }: { className?: string }) {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, elapsed: elapsed() }),
       })
       if (res.ok) setSubmitted(true)
       else setError((await res.json()).error ?? 'Er is iets misgegaan. Probeer het opnieuw.')
