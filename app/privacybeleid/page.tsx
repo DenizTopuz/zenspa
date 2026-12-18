@@ -85,9 +85,8 @@ export default function PrivacybeleidPage() {
 
               <h2>5. Deel ik gegevens met derden?</h2>
               <p>
-                Ik verkoop jouw gegevens nooit aan derden. Ik kan gebruik maken van verwerkers (zoals
-                onlineboekingssoftware of e-maildiensten) die namens mij handelen. Met deze partijen sluit ik een
-                verwerkersovereenkomst om een gelijk niveau van beveiliging en vertrouwelijkheid te waarborgen.
+                Ik verkoop jouw gegevens nooit aan derden. Voor de website en e-mail gebruik ik diensten van andere
+                bedrijven. Ik deel met hen niet meer dan nodig is om die dienst te leveren.
               </p>
               <p>Deze partijen verwerken gegevens voor de website:</p>
               <ul>
